@@ -5,11 +5,13 @@ import { useState } from 'react';
 import type { Profile } from '@/content/schemas';
 import { Chip, DataReadout, HudPanel, SectionHeader } from '@/components/ui';
 import { Reveal } from '@/components/motion';
+import { useEasterEggStore } from '@/features/easter/easterEggStore';
 import { DecodeTextBlock } from './DecodeTextBlock';
 import { HolographicIdCard } from './HolographicIdCard';
 
 export function AboutSection({ profile }: { profile: Profile }) {
   const [loreOpen, setLoreOpen] = useState(false);
+  const unlockEgg = useEasterEggStore((s) => s.unlockEgg);
 
   return (
     <section id="about" className="scroll-mt-24 space-y-8">
@@ -71,7 +73,11 @@ export function AboutSection({ profile }: { profile: Profile }) {
                 <button
                   type="button"
                   aria-expanded={loreOpen}
-                  onClick={() => setLoreOpen((v) => !v)}
+                  onClick={() => {
+                    const next = !loreOpen;
+                    setLoreOpen(next);
+                    if (next) unlockEgg('lore');
+                  }}
                   className="inline-flex cursor-pointer items-center gap-2 font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase transition-colors hover:text-[var(--accent-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
                 >
                   <Eye className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />

@@ -6,16 +6,43 @@ import { DEFAULT_THEME, isThemeId, THEMES, type ThemeId } from './themes';
 
 const STORAGE_KEY = 'portfolio-theme';
 
+export interface ThemeWipeState {
+  id: number;
+  accentHex: string;
+  x: number;
+  y: number;
+}
+
 interface ThemeState {
   theme: ThemeId;
-  setTheme: (theme: ThemeId) => void;
-  cycleTheme: () => void;
+  wipe: ThemeWipeState | null;
+  setTheme: (theme: ThemeId, origin?: { x: number; y: number } | null) => void;
+  clearWipe: () => void;
+  cycleTheme: (origin?: { x: number; y: number } | null) => void;
 }
+
+let wipeSeq = 1;
 
 export const useThemeStore = create<ThemeState>((set, get) => ({
   theme: DEFAULT_THEME,
-  setTheme: (theme) => {
-    set({ theme });
+  wipe: null,
+  setTheme: (theme, origin) => {
+    const meta = THEMES.find((t) => t.id === theme) ?? THEMES[0]!;
+    const shouldWipe = origin !== null;
+
+    set({
+      theme,
+      wipe:
+        shouldWipe && typeof window !== 'undefined'
+          ? {
+              id: wipeSeq++,
+              accentHex: meta.primaryHex,
+              x: origin?.x ?? window.innerWidth / 2,
+              y: origin?.y ?? window.innerHeight / 2,
+            }
+          : null,
+    });
+
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.theme = theme;
     }
@@ -27,10 +54,11 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
       }
     }
   },
-  cycleTheme: () => {
+  clearWipe: () => set({ wipe: null }),
+  cycleTheme: (origin) => {
     const idx = THEMES.findIndex((t) => t.id === get().theme);
     const next = THEMES[(idx + 1) % THEMES.length] ?? THEMES[0]!;
-    get().setTheme(next.id);
+    get().setTheme(next.id, origin);
   },
 }));
 
@@ -41,7 +69,7 @@ export function ThemeSync() {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (isThemeId(saved)) {
-        setTheme(saved);
+        setTheme(saved, null);
         return;
       }
     } catch {

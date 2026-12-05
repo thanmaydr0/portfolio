@@ -1,8 +1,22 @@
 import type { Metadata } from 'next';
 import { Chakra_Petch, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { loadProfile, loadProjects } from '@/content/loaders';
+import {
+  loadAchievements,
+  loadGithubStats,
+  loadProfile,
+  loadProjects,
+  loadSemesters,
+} from '@/content/loaders';
+import { computeSiteStats } from '@/features/stats/computeSiteStats';
+import { buildSkillGraph } from '@/features/skills/buildSkillGraph';
 import { ThemeSync } from '@/features/theme/ThemeProvider';
+import { ThemeWipeOverlay } from '@/features/theme/ThemeWipeOverlay';
+import { SoundBridge } from '@/features/sound/SoundBridge';
+import { CommandPalette } from '@/features/palette/CommandPalette';
+import { TerminalOverlay } from '@/features/terminal/TerminalOverlay';
+import type { TerminalContextData } from '@/features/terminal/virtualFs';
+import { KonamiAndIdleManager } from '@/features/easter/KonamiAndIdleManager';
 import { PerformanceManager } from '@/features/perf/PerformanceManager';
 import { SmoothScrollProvider } from '@/features/motion/SmoothScrollProvider';
 import { BootSequence } from '@/features/boot/BootSequence';
@@ -36,7 +50,33 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const profile = loadProfile();
-const projects = loadProjects();
+const loadedProjects = loadProjects();
+const projectFrontmatters = loadedProjects.map((p) => p.frontmatter);
+const githubStats = loadGithubStats();
+const semesters = loadSemesters();
+const achievements = loadAchievements();
+const siteStats = computeSiteStats({
+  profile,
+  projects: projectFrontmatters,
+  githubStats,
+  semesters,
+});
+const skillGraph = buildSkillGraph({
+  profile,
+  projects: projectFrontmatters,
+  semesters,
+});
+
+const terminalData: TerminalContextData = {
+  profile,
+  projects: projectFrontmatters,
+  githubStats,
+  semesters,
+  achievements,
+  repoCount: siteStats.publicRepoCount,
+  languageCount: siteStats.languageCount,
+  languagesList: siteStats.languagesList,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
@@ -57,8 +97,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
 
         <ThemeSync />
+        <ThemeWipeOverlay />
+        <SoundBridge />
         <PerformanceManager />
-        <BootSequence profile={profile} projectCount={projects.length} />
+        <BootSequence profile={profile} projectCount={loadedProjects.length} />
         <RouteTransition />
         <CustomCursor />
         <ClickPulse />
@@ -75,6 +117,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </main>
           <Footer profile={profile} />
           <ViewportHud profile={profile} />
+          <CommandPalette
+            profile={profile}
+            projects={projectFrontmatters}
+            skills={skillGraph.nodes}
+          />
+          <TerminalOverlay data={terminalData} />
+          <KonamiAndIdleManager profile={profile} />
         </SmoothScrollProvider>
       </body>
     </html>

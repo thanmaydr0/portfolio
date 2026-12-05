@@ -1,41 +1,60 @@
 import Link from 'next/link';
-import { loadProfile } from '@/content/loaders';
-import { HudPanel, NeonButton, SectionHeader } from '@/components/ui';
+import {
+  loadAchievements,
+  loadGithubStats,
+  loadProfile,
+  loadProjects,
+  loadSemesters,
+} from '@/content/loaders';
+import { NeonButton, SectionHeader } from '@/components/ui';
+import { computeSiteStats } from '@/features/stats/computeSiteStats';
+import { TerminalShell } from '@/features/terminal/TerminalShell';
+import type { TerminalContextData } from '@/features/terminal/virtualFs';
 
 export default function TerminalPage() {
   const profile = loadProfile();
+  const projects = loadProjects().map((p) => p.frontmatter);
+  const githubStats = loadGithubStats();
+  const semesters = loadSemesters();
+  const achievements = loadAchievements();
+  const siteStats = computeSiteStats({ profile, projects, githubStats, semesters });
+
+  const data: TerminalContextData = {
+    profile,
+    projects,
+    githubStats,
+    semesters,
+    achievements,
+    repoCount: siteStats.publicRepoCount,
+    languageCount: siteStats.languageCount,
+    languagesList: siteStats.languagesList,
+  };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-12 sm:px-6">
-      <SectionHeader
-        index=">_"
-        codename="ROOT_SHELL"
-        subtitle="Interactive Terminal"
-        description="Interactive command-line explorer arrives in Phase 8."
-      />
-
-      <HudPanel title="SHELL // STANDBY" telemetry={profile.identity.alias}>
-        <label htmlFor="terminal-preview-input" className="block font-mono text-xs text-[var(--text-muted)] uppercase">
-          Command input preview (native text cursor preserved):
-        </label>
-        <input
-          id="terminal-preview-input"
-          type="text"
-          readOnly
-          value="help --phase-8-pending"
-          className="mt-2 w-full border border-[var(--border-subtle)] bg-[var(--bg-void)] px-3 py-2 font-mono text-sm text-[var(--accent-primary)]"
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-10 sm:px-6 sm:py-14">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeader
+          index=">_"
+          codename="ROOT_SHELL"
+          subtitle="Interactive Terminal"
+          description="Explore projects, semesters, skills, themes, and Web Audio controls from the command line."
+          className="mb-0"
         />
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/">
-            <NeonButton size="sm">Return Home</NeonButton>
-          </Link>
+        <div className="flex flex-wrap gap-2">
           <Link href="/credits">
             <NeonButton size="sm" variant="ghost">
               View Credits
             </NeonButton>
           </Link>
+          <Link href="/">
+            <NeonButton size="sm" variant="ghost">
+              Return Home
+            </NeonButton>
+          </Link>
         </div>
-      </HudPanel>
+      </div>
+
+      <TerminalShell data={data} mode="page" />
     </div>
   );
 }

@@ -8,7 +8,7 @@
 - [x] **Phase 5:** Project discovery + ingestion
 - [x] **Phase 6:** Projects showcase
 - [x] **Phase 7:** About / Skills / Timeline
-- [ ] **Phase 8:** Terminal + palette + themes + sound + easter eggs
+- [x] **Phase 8:** Terminal + palette + themes + sound + easter eggs
 - [ ] **Phase 9:** Contact + resume + SEO
 - [ ] **Phase 10:** Performance / a11y / testing
 - [ ] **Phase 11:** Polish + handoff

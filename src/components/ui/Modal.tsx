@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { useEffect, useSyncExternalStore, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { cn } from '@/lib/cn';
 import { HudPanel } from './HudPanel';
 
@@ -14,6 +15,8 @@ export interface ModalProps {
   children: ReactNode;
 }
 
+const emptySubscribe = () => () => {};
+
 export function Modal({
   open,
   onClose,
@@ -22,6 +25,12 @@ export function Modal({
   maxWidthClass = 'max-w-lg',
   children,
 }: ModalProps) {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -31,9 +40,9 @@ export function Modal({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
@@ -41,7 +50,10 @@ export function Modal({
       aria-label={title}
       onClick={onClose}
     >
-      <div className={cn('w-full', maxWidthClass)} onClick={(e) => e.stopPropagation()}>
+      <div
+        className={cn('max-h-[88dvh] w-full overflow-y-auto', maxWidthClass)}
+        onClick={(e) => e.stopPropagation()}
+      >
         <HudPanel
           title={title}
           telemetry={telemetry}
@@ -60,6 +72,7 @@ export function Modal({
           {children}
         </HudPanel>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

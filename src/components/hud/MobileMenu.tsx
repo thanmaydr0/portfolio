@@ -2,11 +2,15 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
-import { X } from 'lucide-react';
+import { Search, Terminal, X } from 'lucide-react';
 import { useEffect } from 'react';
 import type { Profile } from '@/content/schemas';
-import { MOTION_DURATIONS, MOTION_EASINGS } from '@/lib/motion';
+import { EggsBadgeModal } from '@/features/easter/EggsBadgeModal';
+import { usePaletteStore } from '@/features/palette/paletteStore';
 import { useFxTier } from '@/features/perf/useFxTier';
+import { SoundControl } from '@/features/sound/SoundControl';
+import { useTerminalStore } from '@/features/terminal/terminalStore';
+import { MOTION_DURATIONS, MOTION_EASINGS } from '@/lib/motion';
 
 interface MobileMenuProps {
   open: boolean;
@@ -17,6 +21,8 @@ interface MobileMenuProps {
 
 export function MobileMenu({ open, onClose, sections, alias }: MobileMenuProps) {
   const { reducedMotion } = useFxTier();
+  const setPaletteOpen = usePaletteStore((s) => s.setOpen);
+  const setTerminalOpen = useTerminalStore((s) => s.setOpen);
 
   useEffect(() => {
     if (!open) return;
@@ -54,7 +60,34 @@ export function MobileMenu({ open, onClose, sections, alias }: MobileMenuProps) 
             </button>
           </div>
 
-          <nav aria-label="Mobile sections" className="mt-8 flex flex-1 flex-col gap-3 overflow-y-auto">
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] pb-4">
+            <SoundControl />
+            <EggsBadgeModal showLabelOnMobile />
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                setPaletteOpen(true);
+              }}
+              className="chamfer-sm inline-flex cursor-pointer items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] uppercase hover:border-[var(--accent-primary)]"
+            >
+              <Search className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+              Palette
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                setTerminalOpen(true);
+              }}
+              className="chamfer-sm inline-flex cursor-pointer items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--text-primary)] uppercase hover:border-[var(--accent-primary)]"
+            >
+              <Terminal className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+              Shell
+            </button>
+          </div>
+
+          <nav aria-label="Mobile sections" className="mt-6 flex flex-1 flex-col gap-3 overflow-y-auto">
             {sections.map((section, idx) => (
               <motion.div
                 key={section.id}

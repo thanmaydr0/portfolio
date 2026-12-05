@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { cn } from '@/lib/cn';
 import { useFxTier } from '@/features/perf/useFxTier';
+import { CITY_PALETTES } from '@/components/three/themeColors';
+import { useThemeStore } from '@/features/theme/ThemeProvider';
 
 interface Drop {
   x: number;
@@ -20,6 +22,13 @@ export function RainCanvas({
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { effectiveTier } = useFxTier();
+  const theme = useThemeStore((s) => s.theme);
+  const accentRef = useRef(CITY_PALETTES[theme].primary);
+
+  useEffect(() => {
+    accentRef.current = CITY_PALETTES[theme].primary;
+  }, [theme]);
+
   const active =
     effectiveTier !== 'OFF' && (allowOnLow || effectiveTier !== 'LOW');
 
@@ -71,14 +80,10 @@ export function RainCanvas({
     resize();
     window.addEventListener('resize', resize);
 
-    const accent =
-      getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() ||
-      '#ff2a4b';
-
     const draw = () => {
       if (isVisible && !document.hidden) {
         ctx.clearRect(0, 0, width, height);
-        ctx.strokeStyle = accent;
+        ctx.strokeStyle = accentRef.current;
         ctx.globalAlpha = 0.28;
         ctx.lineWidth = 1;
         ctx.beginPath();

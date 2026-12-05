@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="RED-SHIFT"] {
+  --bg-void: #05060a;
+  --bg-panel: #0c0d14;
+  --bg-elevated: #141622;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(255, 42, 75, 0.45);
+  --text-primary: #f3f5f8;
+  --text-muted: #9aa3b2;
+  --accent-primary: #ff2a4b;
+  --accent-secondary: #ff7a1a;
+  --accent-tertiary: #00e5ff;
+  --accent-contrast: #05060a;
+  --danger: #ff3b5c;
+  --glow-primary: 0 0 22px rgba(255, 42, 75, 0.35);
+}
+
+[data-theme="NEON-DUSK"] {
+  --bg-void: #05060a;
+  --bg-panel: #0b0e17;
+  --bg-elevated: #121726;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(0, 240, 255, 0.45);
+  --text-primary: #f3f5f8;
+  --text-muted: #9aa3b2;
+  --accent-primary: #00f0ff;
+  --accent-secondary: #ff2bd6;
+  --accent-tertiary: #f5ff00;
+  --accent-contrast: #05060a;
+  --danger: #ff3b5c;
+  --glow-primary: 0 0 22px rgba(0, 240, 255, 0.35);
+}
+
+[data-theme="AMBER-RAIN"] {
+  --bg-void: #070604;
+  --bg-panel: #110e09;
+  --bg-elevated: #1b160e;
+  --border-subtle: rgba(255, 235, 200, 0.13);
+  --border-accent: rgba(255, 176, 0, 0.48);
+  --text-primary: #faf5eb;
+  --text-muted: #b5aa99;
+  --accent-primary: #ffb000;
+  --accent-secondary: #ff5500;
+  --accent-tertiary: #38bdf8;
+  --accent-contrast: #070604;
+  --danger: #ff4d4f;
+  --glow-primary: 0 0 22px rgba(255, 176, 0, 0.32);
+}
+
+[data-theme="TOXIC-GRID"] {
+  --bg-void: #040805;
+  --bg-panel: #09110b;
+  --bg-elevated: #101d13;
+  --border-subtle: rgba(210, 255, 220, 0.13);
+  --border-accent: rgba(57, 255, 20, 0.45);
+  --text-primary: #f0faf2;
+  --text-muted: #98b09d;
+  --accent-primary: #39ff14;
+  --accent-secondary: #00e5a3;
+  --accent-tertiary: #d4ff00;
+  --accent-contrast: #040805;
+  --danger: #ff4757;
+  --glow-primary: 0 0 22px rgba(57, 255, 20, 0.3);
+}
+
+@theme inline {
+  --color-void: var(--bg-void);
+  --color-panel: var(--bg-panel);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-neon: var(--accent-primary);
+  --color-neon-alt: var(--accent-secondary);
+  --color-neon-info: var(--accent-tertiary);
+  --color-danger: var(--danger);
+
+  --font-display: var(--font-chakra-petch), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-void);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--accent-contrast);
+  }
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+.chamfer-md {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.chamfer-lg {
+  clip-path: polygon(
+    20px 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%,
+    0 20px
+  );
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: top 0.16s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Non-strobing subtle chromatic drift (max ~1.25Hz, well below 3Hz WCAG limit) */
+@keyframes hud-glitch-shift {
+  0%,
+  84%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  88% {
+    transform: translate3d(-1.5px, 0, 0);
+  }
+  94% {
+    transform: translate3d(1.5px, 0, 0);
+  }
+}
+
+.glitch-hover:hover .glitch-layer {
+  animation: hud-glitch-shift 0.8s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .glitch-hover:hover .glitch-layer {
+    animation: none;
+  }
+}

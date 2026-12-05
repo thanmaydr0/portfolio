@@ -1,0 +1,109 @@
+{
+  "identity": {
+    "displayName": "Thanmay D R",
+    "alias": "AKIRA//DR",
+    "showFullLegalName": true,
+    "location": null,
+    "timezone": null,
+    "showLocationAndTimezone": false,
+    "languages": ["English", "Hindi", "Kannada"],
+    "avatarType": "cyberpunk_svg",
+    "avatarPath": null,
+    "oneLineBio": "I am a fast learner who can adapt quickly to the current technologies",
+    "bio": "5th-sem CSE (AIML) student at C M R Institute of Technology (Class of 2028), wiring up full-stack web apps, mobile builds, cloud backends, and AI/ML experiments. Built on speed, reliability, and adaptability, I pick up new stacks fast and ship clean code across C++, Python, Java, and C. Currently leveling up in cybersecurity when I'm not sketching for the Art Club or deep in a book. Open to internships (remote or Bangalore on-site) — jack into the mission database, test the live demos, and ping me on LinkedIn."
+  },
+  "purpose": {
+    "goals": ["internships", "full-time job (later)"],
+    "targetRoles": [
+      "Full-Stack Developer",
+      "AI/ML",
+      "Frontend",
+      "Backend",
+      "App Development"
+    ],
+    "availabilityBadge": "open to internships",
+    "workPreference": "Remote, or on-site in Bangalore",
+    "primaryAudience": "recruiters",
+    "primaryAction": "Explore projects and live demos, then connect on LinkedIn"
+  },
+  "education": {
+    "institution": "C M R Institute of Technology",
+    "degree": "B.E. in CSE (AIML)",
+    "currentSemester": 5,
+    "expectedGraduationYear": 2028,
+    "showCgpa": false,
+    "clubs": ["Art Club"]
+  },
+  "skills": {
+    "languages": ["C++", "Python", "Java", "C"],
+    "categoryLevels": {
+      "frontend": "Strong",
+      "backend": "Strong",
+      "aiml": "Comfortable",
+      "databases": "Comfortable",
+      "cloud": "Strong"
+    },
+    "items": [
+      { "name": "C++", "category": "languages", "level": "Comfortable", "featured": true },
+      { "name": "Python", "category": "languages", "level": "Comfortable", "featured": true },
+      { "name": "Java", "category": "languages", "level": "Comfortable", "featured": true },
+      { "name": "C", "category": "languages", "level": "Comfortable", "featured": false }
+    ],
+    "threeWords": ["speed", "reliability", "adaptability"],
+    "currentlyLearning": ["cybersecurity"],
+    "hobbies": ["art", "reading"],
+    "notInterestedIn": ["data entry"]
+  },
+  "design": {
+    "reference": "Akira",
+    "defaultTheme": "RED-SHIFT",
+    "displayFont": "Chakra Petch",
+    "monoFont": "JetBrains Mono",
+    "animationIntensity": "cinematic_maximum",
+    "soundDefault": "optional_off",
+    "terminalAndEasterEggs": true,
+    "toneOfVoice": "hacker_slang"
+  },
+  "contact": {
+    "email": "thanmaydambekodi@gmail.com",
+    "showPhone": false,
+    "contactFormProvider": "formspree",
+    "resumePath": "/resume",
+    "domainName": null,
+    "links": [
+      {
+        "platform": "github",
+        "label": "GitHub",
+        "url": "https://github.com/thanmaydr0",
+        "username": "thanmaydr0"
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/thanmay-dambekodi-b48b43335"
+      },
+      {
+        "platform": "leetcode",
+        "label": "LeetCode",
+        "url": "https://leetcode.com/u/thanmaydr0/",
+        "username": "thanmaydr0"
+      },
+      {
+        "platform": "email",
+        "label": "Email",
+        "url": "mailto:thanmaydambekodi@gmail.com"
+      }
+    ]
+  },
+  "sections": [
+    { "id": "hero", "index": "00", "codename": "BOOT_SEQ", "subtitle": "Home", "href": "/#hero" },
+    { "id": "about", "index": "01", "codename": "NEURAL_PROFILE", "subtitle": "About", "href": "/#about" },
+    { "id": "skills", "index": "02", "codename": "SKILL_MATRIX", "subtitle": "Skills", "href": "/#skills" },
+    { "id": "projects", "index": "03", "codename": "MISSION_DATABASE", "subtitle": "Projects", "href": "/#projects" },
+    { "id": "timeline", "index": "04", "codename": "CHRONO_LOG", "subtitle": "Timeline", "href": "/#timeline" },
+    { "id": "achievements", "index": "05", "codename": "CRED_VAULT", "subtitle": "Certifications", "href": "/#achievements" },
+    { "id": "contact", "index": "06", "codename": "UPLINK", "subtitle": "Contact", "href": "/#contact" },
+    { "id": "resume", "index": "07", "codename": "DOSSIER", "subtitle": "Resume", "href": "/resume" },
+    { "id": "terminal", "index": ">_", "codename": "ROOT_SHELL", "subtitle": "Terminal", "href": "/terminal" }
+  ]
+}

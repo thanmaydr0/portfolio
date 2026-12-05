@@ -26,17 +26,20 @@ export function useReducedMotionPref(): boolean {
 export function usePerformanceTier() {
   const tier = usePerfStore((s) => s.tier);
   const detectedTier = usePerfStore((s) => s.detectedTier);
+  const hasUserOverride = usePerfStore((s) => s.hasUserOverride);
   const fps = usePerfStore((s) => s.fps);
   const setTier = usePerfStore((s) => s.setTier);
   const cycleTier = usePerfStore((s) => s.cycleTier);
   const reducedMotion = useReducedMotionPref();
 
-  const effectiveTier: FxTier = reducedMotion ? 'OFF' : tier;
+  // Default to OFF under prefers-reduced-motion, while allowing explicit user override via FX toggle.
+  const effectiveTier: FxTier = reducedMotion && !hasUserOverride ? 'OFF' : tier;
 
   return {
     tier,
     detectedTier,
     effectiveTier,
+    hasUserOverride,
     fps,
     reducedMotion,
     fxEnabled: effectiveTier !== 'OFF',

@@ -82,7 +82,7 @@ test.describe('Phase 3 motion engine & global experience', () => {
     // Click through SPA routes 20 times without full page reloads:
     // / -> /projects -> /resume -> /terminal -> /credits -> / (4 cycles * 5 steps = 20 navigations)
     for (let cycle = 0; cycle < 4; cycle++) {
-      await page.getByRole('link', { name: /Explore Projects/i }).click();
+      await page.getByRole('link', { name: /View Missions/i }).click();
       await page.waitForURL('**/projects');
       await page.getByRole('link', { name: /View Resume Dossier/i }).click();
       await page.waitForURL('**/resume');

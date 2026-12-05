@@ -39,7 +39,9 @@ export function PerformanceManager() {
       // Ignore storage errors.
     }
 
-    initDetectedTier(detected, saved);
+    if (!usePerfStore.getState().hasUserOverride) {
+      initDetectedTier(detected, saved);
+    }
   }, [initDetectedTier, reducedMotion]);
 
   useEffect(() => {

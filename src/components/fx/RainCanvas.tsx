@@ -11,12 +11,20 @@ interface Drop {
   speed: number;
 }
 
-export function RainCanvas({ className }: { className?: string }) {
+export function RainCanvas({
+  className,
+  allowOnLow = false,
+}: {
+  className?: string;
+  allowOnLow?: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { effectiveTier } = useFxTier();
+  const active =
+    effectiveTier !== 'OFF' && (allowOnLow || effectiveTier !== 'LOW');
 
   useEffect(() => {
-    if (effectiveTier === 'OFF' || effectiveTier === 'LOW') return;
+    if (!active) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -28,7 +36,8 @@ export function RainCanvas({ className }: { className?: string }) {
     let rafId = 0;
     let isVisible = true;
 
-    const dropCount = effectiveTier === 'ULTRA' ? 70 : 40;
+    const dropCount =
+      effectiveTier === 'ULTRA' ? 70 : effectiveTier === 'LOW' ? 28 : 40;
     const drops: Drop[] = [];
 
     const resize = () => {
@@ -95,9 +104,9 @@ export function RainCanvas({ className }: { className?: string }) {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       observer.disconnect();
     };
-  }, [effectiveTier]);
+  }, [active, effectiveTier]);
 
-  if (effectiveTier === 'OFF' || effectiveTier === 'LOW') return null;
+  if (!active) return null;
 
   return (
     <canvas

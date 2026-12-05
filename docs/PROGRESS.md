@@ -1,7 +1,7 @@
 # Project Progress
 
 - [x] **Phase 0:** Master brief
-- [ ] **Phase 1:** Survey
+- [x] **Phase 1:** Survey
 - [ ] **Phase 2:** Scaffold + design system
 - [ ] **Phase 3:** Motion engine + global experience
 - [ ] **Phase 4:** Hero + 3D

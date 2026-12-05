@@ -1,0 +1,125 @@
+{
+  "mode": "full",
+  "status": "approved",
+  "approvedDesign": {
+    "alias": "AKIRA//DR",
+    "palette": "AKIRA-CRIMSON",
+    "displayFont": "Chakra Petch",
+    "monoFont": "JetBrains Mono"
+  },
+  "round1": {
+    "displayName": "Thanmay D R",
+    "alias": null,
+    "aliasDecision": "you_decide",
+    "showFullLegalName": true,
+    "location": null,
+    "timezone": null,
+    "showLocationAndTimezone": false,
+    "languages": ["English", "Hindi", "Kannada"],
+    "avatar": {
+      "type": "cyberpunk_svg",
+      "photoPath": null
+    },
+    "oneLineBio": "I am a fast learner who can adapt quickly to the current technologies"
+  },
+  "round2": {
+    "goals": ["internships", "full-time job (later)"],
+    "targetRoles": [
+      "Full-Stack Developer",
+      "AI/ML",
+      "Frontend",
+      "Backend",
+      "App Development"
+    ],
+    "targetCountriesOrCompanies": null,
+    "availabilityBadge": "open to internships",
+    "workPreference": "Remote, or on-site in Bangalore",
+    "primaryAudience": "recruiters",
+    "primaryAction": "Explore projects and live demos, then connect on LinkedIn"
+  },
+  "round3": {
+    "institution": "C M R Institute of Technology",
+    "degree": "B.E. in CSE (AIML)",
+    "currentSemester": 5,
+    "expectedGraduationYear": 2028,
+    "showCgpa": false,
+    "coursework": null,
+    "certifications": {
+      "status": "pending_upload",
+      "items": []
+    },
+    "clubs": ["Art Club"],
+    "internshipsOrWork": [],
+    "openSourceOrPublications": []
+  },
+  "round4": {
+    "skills": {
+      "languages": ["C++", "Python", "Java", "C"],
+      "frontend": "Strong",
+      "backend": "Strong",
+      "aiml": "Comfortable",
+      "databases": "Comfortable",
+      "cloud": "Strong"
+    },
+    "threeWords": ["speed", "reliability", "adaptability"],
+    "currentlyLearning": ["cybersecurity"],
+    "hobbies": ["art", "reading"],
+    "easterEggLoreDecision": "you_decide",
+    "notInterestedIn": ["data entry"]
+  },
+  "round5": {
+    "githubUsername": "thanmaydr0",
+    "repoScope": {
+      "publicOwn": true,
+      "forks": false,
+      "private": false,
+      "org": false
+    },
+    "flagshipCount": null,
+    "flagshipDecision": "you_decide",
+    "semesterFoldersDescription": "mix, mostly projects",
+    "externalProjectsAndDemos": "All projects are either on GitHub or in C:/3rdsem, C:/4thsem, C:/5thsem",
+    "hideOrAnonymize": [],
+    "projectAssets": "generated"
+  },
+  "round6": {
+    "references": ["Akira"],
+    "palette": "crimson_red",
+    "animationIntensity": "cinematic_maximum",
+    "sound": "optional_off_by_default",
+    "terminalAndEasterEggs": true,
+    "toneOfVoice": "hacker_slang",
+    "admiredWebsites": null,
+    "dislikedOnPortfolios": null
+  },
+  "round7": {
+    "email": "thanmaydambekodi@gmail.com",
+    "links": {
+      "github": "https://github.com/thanmaydr0",
+      "leetcode": "https://leetcode.com/u/thanmaydr0/",
+      "linkedin": "https://www.linkedin.com/in/thanmay-dambekodi-b48b43335"
+    },
+    "resumePdfPath": "C:\\Users\\thanm\\Downloads\\jp_morgan_int_resume.pdf",
+    "contactFormProvider": "formspree",
+    "showPhone": false,
+    "neverAppear": null,
+    "domainName": null
+  },
+  "round8": {
+    "bioAuthor": "assistant_draft_for_approval",
+    "sections": [
+      "Hero",
+      "About",
+      "Skills",
+      "Projects",
+      "Timeline",
+      "Achievements",
+      "Resume",
+      "Contact",
+      "Terminal"
+    ],
+    "sectionNaming": "cyberpunk_codename_with_plain_subtitle",
+    "devLogs": false,
+    "additionalRequests": null
+  }
+}

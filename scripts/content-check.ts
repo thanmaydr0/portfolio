@@ -6,14 +6,21 @@ import {
   ProjectSchema,
   SemesterSchema,
 } from '../src/content/schemas';
-import { parseMdxFrontmatter } from '../src/content/loaders';
+import { parseMdxFrontmatter, validateProjectBodySections } from '../src/content/loaders';
 
-const CONTENT_DIR = path.join(process.cwd(), 'content');
+const ROOT_DIR = process.cwd();
+const CONTENT_DIR = path.join(ROOT_DIR, 'content');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 
 function formatZodIssues(issues: { path: (string | number)[]; message: string }[]): string {
   return issues
     .map((issue) => `  - ${issue.path.length ? issue.path.join('.') : '<root>'}: ${issue.message}`)
     .join('\n');
+}
+
+function publicAssetExists(publicUrl: string): boolean {
+  const rel = publicUrl.replace(/^\/+/, '');
+  return fs.existsSync(path.join(PUBLIC_DIR, rel));
 }
 
 function main(): void {
@@ -35,7 +42,7 @@ function main(): void {
     }
   }
 
-  // 2. Validate achievements.json (optional until Phase 5/9)
+  // 2. Validate achievements.json (optional)
   const achievementsPath = path.join(CONTENT_DIR, 'achievements.json');
   if (fs.existsSync(achievementsPath)) {
     try {
@@ -73,22 +80,57 @@ function main(): void {
     }
   }
 
-  // 4. Validate projects/*.mdx
+  // 4. Validate projects/*.mdx (schema + required body sections + media files exist)
   const projectsDir = path.join(CONTENT_DIR, 'projects');
+  const seenSlugs = new Set<string>();
   let projectCount = 0;
+
   if (fs.existsSync(projectsDir)) {
-    const files = fs.readdirSync(projectsDir).filter((f) => f.endsWith('.mdx') || f.endsWith('.md'));
+    const files = fs
+      .readdirSync(projectsDir)
+      .filter((f) => f.endsWith('.mdx') || f.endsWith('.md'));
     projectCount = files.length;
+
     for (const file of files) {
       const fullPath = path.join(projectsDir, file);
       try {
         const raw = fs.readFileSync(fullPath, 'utf8');
-        const { data } = parseMdxFrontmatter(raw);
+        const { data, content } = parseMdxFrontmatter(raw);
         const res = ProjectSchema.safeParse(data);
         if (!res.success) {
           errors.push(
             `content/projects/${file} validation failed:\n${formatZodIssues(res.error.issues)}`,
           );
+          continue;
+        }
+
+        const fm = res.data;
+        if (seenSlugs.has(fm.slug)) {
+          errors.push(`content/projects/${file}: duplicate slug "${fm.slug}"`);
+        }
+        seenSlugs.add(fm.slug);
+
+        const missingSections = validateProjectBodySections(content);
+        if (missingSections.length > 0) {
+          errors.push(
+            `content/projects/${file}: missing required MDX section(s): ${missingSections.join(', ')}`,
+          );
+        }
+
+        for (const assetUrl of [fm.cover, fm.coverAvif, fm.coverSm]) {
+          if (!publicAssetExists(assetUrl)) {
+            errors.push(`content/projects/${file}: missing media asset on disk: public${assetUrl}`);
+          }
+        }
+        for (const item of fm.gallery) {
+          if (!publicAssetExists(item.src)) {
+            errors.push(`content/projects/${file}: missing gallery asset on disk: public${item.src}`);
+          }
+          if (item.avif && !publicAssetExists(item.avif)) {
+            errors.push(
+              `content/projects/${file}: missing gallery AVIF asset on disk: public${item.avif}`,
+            );
+          }
         }
       } catch (err) {
         errors.push(`content/projects/${file} parse error: ${(err as Error).message}`);

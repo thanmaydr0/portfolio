@@ -1,0 +1,51 @@
+---
+slug: "realtime-chess"
+title: "Realtime Multiplayer Chess"
+codename: "SEC-10 // KING_SYNC"
+tier: "SECONDARY"
+semester: 5
+dates:
+  created: "2026-09-04"
+  updated: "2026-09-04"
+tagline: "Authoritative Socket.IO multiplayer chess with WebRTC P2P video calling and 60s rejoin."
+summary: "Solo-built because it was fun: full-stack chess arena using chess.js server authority, custom 8x8 SVG board, shareable room codes, takebacks, chat, and WebRTC video."
+domains: ["Full-Stack", "Backend", "Frontend"]
+stack: ["React", "TypeScript", "Express", "Socket.IO", "WebRTC", "chess.js"]
+tags: ["multiplayer", "websockets", "webrtc", "game-dev"]
+role: "Solo Creator"
+status: "shipped"
+featured: false
+repo: "https://github.com/thanmaydr0/realtime-chess"
+demo: null
+cover: "/media/projects/realtime-chess/cover.webp"
+coverAvif: "/media/projects/realtime-chess/cover.avif"
+coverSm: "/media/projects/realtime-chess/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCBSAAAAUAMAnQEqGAAOAD7tZKpOKaWkIjAIATAdiWUAAFKn4o/fWgAA/vEa/n+O+FxBCCowOQAvB0pQUfxqtgNnGfkxqq3jEXT8ANgHAExupAOklAAAAA=="
+gallery: []
+verifiedMetrics: []
+highlights: ["Server holds authoritative chess.js game state — invalid moves are rejected centrally.", "Custom 8x8 SVG board with zero external image assets, plus spectator mode & 60s reconnect window.", "Peer-to-peer WebRTC video calling with TURN relay fallback and throttled in-room chat."]
+---
+
+## Briefing
+
+Built solo purely for the fun of engineering an authoritative real-time game loop with integrated peer-to-peer video and zero external board graphics.
+
+## Architecture
+
+Node + Express + Socket.IO backend validates every move via `chess.js` and broadcasts FEN/SAN updates. The Vite + React client mirrors legal drags locally and negotiates WebRTC video streams with optional TURN credentials.
+
+## Build Log
+
+Implemented room codes, time controls with increment, takeback/draw limits, end-to-end TypeScript smoke test (`smoke-test.ts`), and two-service `render.yaml` deployment.
+
+## Challenges
+
+Coordinating reconnect grace timers (60s rejoin window) alongside WebRTC offer/answer signaling without leaking stale room state.
+
+## Outcome
+
+Verified server flow with automated `smoke-test.ts` covering checkmate, takebacks, rematch, and video signaling. TODO(user): Share Render live URL when deployed.
+
+## Next Steps
+
+Deploy `chess-server` and `chess-client` blueprint to Render for instant two-player links.

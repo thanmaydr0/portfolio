@@ -1,0 +1,51 @@
+---
+slug: "voice-rag"
+title: "Voice RAG Trilingual Assistant"
+codename: "SEC-08 // TRI_VOICE"
+tier: "SECONDARY"
+semester: 5
+dates:
+  created: "2026-08-20"
+  updated: "2026-08-29"
+tagline: "Hindi, English, and Kannada voice-first grounded Q&A interface deployed via Docker."
+summary: "Solo React/TS + FastAPI assistant combining server-side ElevenLabs speech-to-text, audio playback confirmation, and Modal-hosted RAG inference across three languages."
+domains: ["AI/ML", "Full-Stack", "Cloud"]
+stack: ["React", "TypeScript", "FastAPI", "Python", "Docker", "ElevenLabs STT", "Modal"]
+tags: ["rag", "voice-ai", "trilingual", "docker", "huggingface-spaces"]
+role: "Solo Creator"
+status: "prototype"
+featured: false
+repo: "https://github.com/thanmaydr0/voice_rag"
+demo: null
+cover: "/media/projects/voice-rag/cover.webp"
+coverAvif: "/media/projects/voice-rag/cover.avif"
+coverSm: "/media/projects/voice-rag/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCBaAAAAcAMAnQEqGAAOAD7tZKpOKaWkIjAIATAdiWUAuwAwYaBQWqAAAP7wiOkAvkknRGv8iFETyKLb8E5lPd6bbScerwGIKxma0uG0EWV6OxbR/r7PJ1mkeGWzKgAA"
+gallery: []
+verifiedMetrics: []
+highlights: ["Supports Hindi, English, and Kannada grounded questions on one unified chat surface.", "Keeps ElevenLabs and Modal credentials strictly server-side inside the Docker container.", "Plays back recorded audio + transcription for user confirmation before querying the RAG endpoint."]
+---
+
+## Briefing
+
+Built to make grounded knowledge retrieval accessible by voice in English, Hindi, and Kannada without exposing third-party AI API keys to the browser.
+
+## Architecture
+
+Dockerized Hugging Face Space serving a Vite React/TypeScript chat UI and Python FastAPI proxy that transcribes speech via ElevenLabs and forwards confirmed text to Modal.
+
+## Build Log
+
+Shipped UI primitives, server-side audio transcription endpoints, and Dockerfile packaging.
+
+## Challenges
+
+Designing a clean record-confirm-query loop so noisy speech transcriptions can be verified before hitting the RAG model.
+
+## Outcome
+
+Docker Space build completed in repo. TODO(user): Link live Hugging Face Space URL when published.
+
+## Next Steps
+
+Add live Hugging Face Space URL and latency telemetry.

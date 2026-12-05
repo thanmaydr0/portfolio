@@ -1,0 +1,51 @@
+---
+slug: "sahayak"
+title: "Sahayak"
+codename: "SEC-12 // SCHOLAR_NET"
+tier: "SECONDARY"
+semester: 5
+dates:
+  created: "2026-11-30"
+  updated: "2026-12-02"
+tagline: "Expo Android app for Indian scholarship discovery and citizen-service case tracking."
+summary: "Solo-built mobile + FastAPI + Supabase RLS platform matching Indian scholarship eligibility on-device for under-18 students while securing adult accounts in Postgres."
+domains: ["App Development", "Backend", "Full-Stack"]
+stack: ["React Native", "Expo", "TypeScript", "FastAPI", "Python", "Supabase RLS", "SQL"]
+tags: ["civic-tech", "scholarships", "privacy-by-design", "mobile"]
+role: "Solo Creator"
+status: "prototype"
+featured: false
+repo: "https://github.com/thanmaydr0/Sahayak"
+demo: null
+cover: "/media/projects/sahayak/cover.webp"
+coverAvif: "/media/projects/sahayak/cover.avif"
+coverSm: "/media/projects/sahayak/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRoYAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCBGAAAAMAMAnQEqGAAOAD7tZKpOKaWkIjAIATAdiWcAygAyitbgAAD+8KARyENRr/IhQ8ZHlyYogWlTXb9ifcYQ4ozwFyzgH34AAA=="
+gallery: []
+verifiedMetrics: []
+highlights: ["Privacy-first split: under-18 scholarship matching profiles stay strictly on-device.", "Captures domicile, study level, income/social category, and hosteller status without requesting birth dates.", "Adult authenticated profiles sync via Supabase with Row-Level Security."]
+---
+
+## Briefing
+
+Sahayak helps Indian students navigate fragmented scholarship eligibility rules and citizen-service tracking without forcing minors to upload sensitive personal profiles to the cloud.
+
+## Architecture
+
+Monorepo uniting `mobile/` (Expo React Native + TypeScript), `backend/` (Python FastAPI), and `database/` (SQL migrations + Supabase RLS policies).
+
+## Build Log
+
+Built onboarding survey flows, source-linked scholarship catalogue matching logic, and RLS-backed persistence.
+
+## Challenges
+
+Balancing rich eligibility filtering across domicile/income/category rules while honoring strict on-device storage for under-18 learners.
+
+## Outcome
+
+Onboarding, catalogue matching, and backend schemas implemented in repo. TODO(user): Share APK or demo walkthrough once ready.
+
+## Next Steps
+
+Expand verified scholarship catalogue entries and ship signed Android APK.

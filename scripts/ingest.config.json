@@ -1,0 +1,17 @@
+{
+  "githubUsername": "thanmaydr0",
+  "repoScope": {
+    "includeForks": false,
+    "includePrivate": false,
+    "includeOrg": false
+  },
+  "semesterFolders": [
+    { "semester": 3, "path": "C:/3rdsem" },
+    { "semester": 4, "path": "C:/4thsem" },
+    { "semester": 5, "path": "C:/5thsem" }
+  ],
+  "nestedContainerDirs": [
+    "C:/5thsem/Projects"
+  ],
+  "cacheMaxAgeMinutes": 360
+}

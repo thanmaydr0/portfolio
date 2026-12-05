@@ -53,11 +53,19 @@ export const AchievementsFileSchema = z.object({
   items: z.array(AchievementSchema),
 });
 
-export const SemesterProjectRefSchema = z.object({
-  slug: z.string().min(1),
+export const SemesterLabSchema = z.object({
   title: z.string().min(1),
-  kind: z.enum(['project', 'lab', 'assignment']).default('project'),
-  summary: z.string().optional(),
+  summary: z.string().min(1),
+  stack: z.array(z.string()).default([]),
+  repo: z.string().url().nullable().optional(),
+});
+
+export const SemesterMiniProjectSchema = z.object({
+  slug: z.string().optional(),
+  title: z.string().min(1),
+  summary: z.string().min(1),
+  stack: z.array(z.string()).default([]),
+  repo: z.string().url().nullable().optional(),
 });
 
 export const SemesterSchema = z.object({
@@ -65,26 +73,47 @@ export const SemesterSchema = z.object({
   code: z.string().min(1),
   title: z.string().min(1),
   period: z.string().optional(),
+  status: z.enum(['scanned', 'not_found_on_disk']).default('scanned'),
+  courses: z.array(z.string()).default([]),
+  labs: z.array(SemesterLabSchema).default([]),
+  miniProjects: z.array(SemesterMiniProjectSchema).default([]),
   highlights: z.array(z.string()).default([]),
-  projects: z.array(SemesterProjectRefSchema).default([]),
+});
+
+export const ProjectGalleryItemSchema = z.object({
+  src: z.string().min(1),
+  avif: z.string().optional(),
+  alt: z.string().min(1),
+  blurDataUrl: z.string().optional(),
 });
 
 export const ProjectSchema = z.object({
   slug: z.string().min(1),
   title: z.string().min(1),
-  codename: z.string().optional(),
+  codename: z.string().min(1),
+  tier: z.enum(['FLAGSHIP', 'SECONDARY', 'ARCHIVE']),
+  semester: z.number().int().min(1).max(8),
+  dates: z.object({
+    created: z.string().min(4),
+    updated: z.string().min(4),
+  }),
   tagline: z.string().min(1),
   summary: z.string().min(1),
-  semester: z.number().int().min(1).max(8).optional(),
-  year: z.number().int().min(2020).max(2035).optional(),
-  featured: z.boolean().default(false),
-  status: z.enum(['live', 'shipped', 'prototype', 'archived']).default('shipped'),
   domains: z.array(z.string()).min(1),
   stack: z.array(z.string()).min(1),
-  repoUrl: z.string().url().optional(),
-  demoUrl: z.string().url().optional(),
-  coverImage: z.string().optional(),
-  metrics: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+  tags: z.array(z.string()).min(1),
+  role: z.string().min(1),
+  status: z.enum(['live', 'shipped', 'prototype', 'archived']),
+  featured: z.boolean().default(false),
+  repo: z.string().url().nullable().default(null),
+  demo: z.string().url().nullable().default(null),
+  cover: z.string().min(1),
+  coverAvif: z.string().min(1),
+  coverSm: z.string().min(1),
+  blurDataUrl: z.string().min(1),
+  gallery: z.array(ProjectGalleryItemSchema).default([]),
+  verifiedMetrics: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+  highlights: z.array(z.string()).default([]),
 });
 
 export const ProfileSchema = z.object({

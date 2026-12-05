@@ -1,0 +1,51 @@
+---
+slug: "soundask"
+title: "SoundAsk"
+codename: "MSN-01 // AUDIO_TAP"
+tier: "FLAGSHIP"
+semester: 5
+dates:
+  created: "2026-08-24"
+  updated: "2026-08-24"
+tagline: "Chrome extension capturing live tab or system audio for realtime STT and AI Q&A."
+summary: "Solo-built Manifest extension that taps live browser audio, streams 16-bit PCM to ElevenLabs Scribe Realtime v2, queries OpenAI, and reads answers aloud."
+domains: ["Frontend", "Browser Extensions", "AI/ML"]
+stack: ["JavaScript", "HTML/CSS", "Chrome Extensions", "ElevenLabs Scribe v2", "OpenAI API"]
+tags: ["chrome-extension", "realtime-audio", "speech-to-text", "tts"]
+role: "Solo Creator"
+status: "prototype"
+featured: true
+repo: "https://github.com/thanmaydr0/sound_ask"
+demo: null
+cover: "/media/projects/soundask/cover.webp"
+coverAvif: "/media/projects/soundask/cover.avif"
+coverSm: "/media/projects/soundask/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRoIAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCBCAAAAUAMAnQEqGAAOAD7tYqpNqaWkIjAIATAdiWUAAInaXHSLAAAA/vCf2PBAkIRiz9e+gol69KS60/O/Ae7K+vifAAAA"
+gallery: []
+verifiedMetrics: []
+highlights: ["Captures active-tab audio via chrome.tabCapture while keeping playback audible.", "Streams 16-bit 16kHz PCM chunks over WebSocket to ElevenLabs Scribe Realtime v2.", "Renders a draggable, auto-minimizing floating overlay directly on any webpage."]
+---
+
+## Briefing
+
+SoundAsk started because switching tabs to ask an AI about live lectures, demos, or calls breaks flow. I wired a lightweight Chrome extension that listens directly to the active tab or shared system audio and turns spoken context into instant answers.
+
+## Architecture
+
+A popup launcher and persistent injected overlay manage audio routing through `chrome.tabCapture` and `getDisplayMedia`. Captured audio streams as `pcm_16000` frames to `wss://api.elevenlabs.io/v1/speech-to-text/realtime`, commits the final transcript on stop, sends it to OpenAI chat completions, and optionally triggers ElevenLabs TTS playback.
+
+## Build Log
+
+Built solo in August 2026 (`sound_ask`). Shipped both a quick popup mode and a full recorder view with persistent overlay drag coordinates stored in `chrome.storage.local`.
+
+## Challenges
+
+The hardest part was keeping realtime audio streaming responsive without muting the active tab or breaking PCM framing during start/stop transitions across Chrome audio pickers.
+
+## Outcome
+
+Working client-side prototype validated locally. TODO(user): Add Chrome Web Store or hosted demo link and real latency measurements once finalized.
+
+## Next Steps
+
+Move ElevenLabs single-use token minting and OpenAI proxying behind a lightweight backend relay so personal keys are never stored in browser storage.

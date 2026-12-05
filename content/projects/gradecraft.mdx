@@ -1,0 +1,51 @@
+---
+slug: "gradecraft"
+title: "GradeCraft"
+codename: "SEC-07 // OCR_EVAL"
+tier: "SECONDARY"
+semester: 5
+dates:
+  created: "2026-11-29"
+  updated: "2026-12-03"
+tagline: "Parallel AI answer-booklet OCR, examiner question-mapping verification, and Gemini grading."
+summary: "Solo FastAPI + React + Supabase platform enabling examiners to audit left-margin question anchors on up to 10 PDF booklets in parallel before running Gemini evaluations."
+domains: ["AI/ML", "Full-Stack", "Backend"]
+stack: ["Python", "FastAPI", "React", "Tailwind CSS", "Supabase", "Gemini", "Docker"]
+tags: ["ocr", "gemini", "edtech", "fastapi", "render"]
+role: "Solo Creator"
+status: "prototype"
+featured: false
+repo: "https://github.com/thanmaydr0/gradecraft"
+demo: null
+cover: "/media/projects/gradecraft/cover.webp"
+coverAvif: "/media/projects/gradecraft/cover.avif"
+coverSm: "/media/projects/gradecraft/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRoIAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCBCAAAA8AEAnQEqGAAOAAOAWiUuwAA9XW6SNwAAAP7zton1k/q9Tl4Le5qiK/Yh5FxkIYwlrPBgtxcEmznPUMSf+jWVvxAA"
+gallery: []
+verifiedMetrics: []
+highlights: ["Processes up to 10 PDF scripts concurrently with shared Gemini quota backoff and key/model rotation.", "Independent left-margin anchor verification + visual audit flagging uncertain mappings for human review.", "Private Supabase Storage + Postgres caching with Render `render.yaml` deployment blueprint."]
+---
+
+## Briefing
+
+GradeCraft streamlines answer-script evaluation without handing blind control to an LLM: OCR and question mapping stay auditable so an examiner verifies every boundary before parallel grading starts.
+
+## Architecture
+
+React + Vite frontend backed by a Python FastAPI server, Supabase Postgres/Storage, and a custom rate-aware Gemini scheduler with exponential backoff and cached OCR/reference parses.
+
+## Build Log
+
+Built solo in late 5th semester (`gradecraft`), adding multi-stage Docker + Render deployment configuration.
+
+## Challenges
+
+Handling Gemini rate limits cleanly across parallel script OCR and avoiding mismatched question anchors on messy handwritten margins.
+
+## Outcome
+
+Full pipeline and Render blueprint ready in repo. TODO(user): Add live deployment URL or benchmark metrics once hosted.
+
+## Next Steps
+
+Wire live Render service and run throughput benchmarks on sample non-sensitive test booklets.

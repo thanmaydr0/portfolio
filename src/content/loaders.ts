@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import matter from 'gray-matter';
 import {
   AchievementsFileSchema,
   ProfileSchema,
@@ -13,77 +14,40 @@ import {
 
 const CONTENT_ROOT = path.join(process.cwd(), 'content');
 
+export const REQUIRED_PROJECT_SECTIONS = [
+  'Briefing',
+  'Architecture',
+  'Build Log',
+  'Challenges',
+  'Outcome',
+  'Next Steps',
+] as const;
+
 function readJsonFile(filePath: string): unknown {
   const raw = fs.readFileSync(filePath, 'utf8');
   return JSON.parse(raw) as unknown;
 }
 
-/**
- * Parse YAML-like frontmatter from an MDX file without external runtime dependencies.
- * Supports strings, numbers, booleans, inline arrays, and simple block lists.
- */
 export function parseMdxFrontmatter(raw: string): {
   data: Record<string, unknown>;
   content: string;
 } {
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-  if (!match) {
-    throw new Error('Missing YAML frontmatter block delimited by ---');
-  }
-
-  const frontmatterBlock = match[1] ?? '';
-  const content = match[2] ?? '';
-  const data: Record<string, unknown> = {};
-  const lines = frontmatterBlock.split(/\r?\n/);
-
-  let currentListKey: string | null = null;
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#')) continue;
-
-    if (trimmed.startsWith('- ') && currentListKey) {
-      const arr = (data[currentListKey] as unknown[]) ?? [];
-      arr.push(parseScalar(trimmed.slice(2).trim()));
-      data[currentListKey] = arr;
-      continue;
-    }
-
-    currentListKey = null;
-    const colonIdx = trimmed.indexOf(':');
-    if (colonIdx === -1) continue;
-
-    const key = trimmed.slice(0, colonIdx).trim();
-    const rawValue = trimmed.slice(colonIdx + 1).trim();
-
-    if (rawValue === '') {
-      data[key] = [];
-      currentListKey = key;
-    } else if (rawValue.startsWith('[') && rawValue.endsWith(']')) {
-      const inner = rawValue.slice(1, -1).trim();
-      data[key] = inner
-        ? inner.split(',').map((item) => parseScalar(item.trim()))
-        : [];
-    } else {
-      data[key] = parseScalar(rawValue);
-    }
-  }
-
-  return { data, content };
+  const parsed = matter(raw);
+  return {
+    data: parsed.data as Record<string, unknown>,
+    content: parsed.content,
+  };
 }
 
-function parseScalar(value: string): unknown {
-  if (
-    (value.startsWith('"') && value.endsWith('"')) ||
-    (value.startsWith("'") && value.endsWith("'"))
-  ) {
-    return value.slice(1, -1);
+export function validateProjectBodySections(body: string): string[] {
+  const missing: string[] = [];
+  for (const heading of REQUIRED_PROJECT_SECTIONS) {
+    const pattern = new RegExp(`^##\\s+${heading}\\b`, 'm');
+    if (!pattern.test(body)) {
+      missing.push(heading);
+    }
   }
-  if (value === 'true') return true;
-  if (value === 'false') return false;
-  if (value === 'null') return null;
-  if (/^-?\d+(\.\d+)?$/.test(value)) return Number(value);
-  return value;
+  return missing;
 }
 
 export function loadProfile(contentDir = CONTENT_ROOT): Profile {
@@ -114,7 +78,7 @@ export function loadSemesters(contentDir = CONTENT_ROOT): Semester[] {
   const files = fs
     .readdirSync(dirPath)
     .filter((f) => f.endsWith('.json'))
-    .sort();
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
   return files.map((file) => {
     const fullPath = path.join(dirPath, file);
@@ -131,6 +95,12 @@ export interface LoadedProject {
   body: string;
 }
 
+const TIER_WEIGHT: Record<ProjectFrontmatter['tier'], number> = {
+  FLAGSHIP: 0,
+  SECONDARY: 1,
+  ARCHIVE: 2,
+};
+
 export function loadProjects(contentDir = CONTENT_ROOT): LoadedProject[] {
   const dirPath = path.join(contentDir, 'projects');
   if (!fs.existsSync(dirPath)) return [];
@@ -140,7 +110,7 @@ export function loadProjects(contentDir = CONTENT_ROOT): LoadedProject[] {
     .filter((f) => f.endsWith('.mdx') || f.endsWith('.md'))
     .sort();
 
-  return files.map((file) => {
+  const items = files.map((file) => {
     const fullPath = path.join(dirPath, file);
     const raw = fs.readFileSync(fullPath, 'utf8');
     const { data, content } = parseMdxFrontmatter(raw);
@@ -149,5 +119,11 @@ export function loadProjects(contentDir = CONTENT_ROOT): LoadedProject[] {
       throw new Error(`Invalid project file (${file}): ${parsed.error.message}`);
     }
     return { frontmatter: parsed.data, body: content };
+  });
+
+  return items.sort((a, b) => {
+    const tierDiff = TIER_WEIGHT[a.frontmatter.tier] - TIER_WEIGHT[b.frontmatter.tier];
+    if (tierDiff !== 0) return tierDiff;
+    return b.frontmatter.dates.updated.localeCompare(a.frontmatter.dates.updated);
   });
 }

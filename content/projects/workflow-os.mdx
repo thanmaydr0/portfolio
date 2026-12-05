@@ -1,0 +1,51 @@
+---
+slug: "workflow-os"
+title: "WorkFlowOS"
+codename: "MSN-06 // AGENT_DAEMON"
+tier: "FLAGSHIP"
+semester: 5
+dates:
+  created: "2026-09-27"
+  updated: "2026-09-27"
+tagline: "AI desktop agent that observes repeated digital work and converts sequences into automations."
+summary: "Solo-built Electron + React + FastAPI desktop automation system combining OS activity observation, scikit-learn pattern detection, and user-approved execution."
+domains: ["AI/ML", "Full-Stack", "Systems"]
+stack: ["Electron", "React", "TypeScript", "FastAPI", "Python", "scikit-learn", "Supabase"]
+tags: ["desktop-agent", "automation", "electron", "fastapi", "ml"]
+role: "Solo Creator"
+status: "prototype"
+featured: true
+repo: null
+demo: null
+cover: "/media/projects/workflow-os/cover.webp"
+coverAvif: "/media/projects/workflow-os/cover.avif"
+coverSm: "/media/projects/workflow-os/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRnoAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCA6AAAAEAMAnQEqGAAOAD7tYqlNqaWkIjAIATAdiWkAAInaaEwAAP7wojCIfsITNzXT6KDr61s3uB9FBgeAAA=="
+gallery: []
+verifiedMetrics: []
+highlights: ["Modular Electron + Vite + React desktop shell communicating with a local Python 3.11 FastAPI daemon.", "Shared TypeScript types and JSON schemas bridging the desktop UI, Python agent, and Supabase.", "Human-in-the-loop approval flow before executing synthesized automations."]
+---
+
+## Briefing
+
+WorkFlowOS tackles repetitive daily computer tasks from first principles: watch digital workflow patterns locally, detect repeated sequences, propose structured automations, and run them only once approved.
+
+## Architecture
+
+Four-part layout: `desktop-app/` (Electron + React + TypeScript UI), `agent/` (Python 3.11 FastAPI + uvicorn + scikit-learn sequence detector), `shared/` schemas, and `supabase/` persistence/edge functions.
+
+## Build Log
+
+Built solo in 5th semester (`C:/5thsem/Projects/workflow_os`), structuring typed IPC and FastAPI endpoints between the local OS daemon and Electron dashboard.
+
+## Challenges
+
+OS observation — capturing meaningful desktop context reliably on Windows without excessive noise or fragile hooks.
+
+## Outcome
+
+Core Electron shell, Python agent service, and shared schemas built locally. TODO(user): Link public GitHub repo (not yet visible under `thanmaydr0`) and demo video.
+
+## Next Steps
+
+Push repository publicly and attach a short screen capture showing sequence detection -> approved execution.

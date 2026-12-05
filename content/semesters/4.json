@@ -1,0 +1,84 @@
+{
+  "semester": 4,
+  "code": "SEM_04",
+  "title": "Fourth Semester",
+  "period": "Early–Mid 2026",
+  "status": "scanned",
+  "courses": [
+    "BCS401 (Analysis & Design of Algorithms — referenced in VTU Exam Prep)",
+    "BAD402 (Artificial Intelligence — referenced in VTU Exam Prep)"
+  ],
+  "labs": [
+    {
+      "title": "ADA 4th Semester Programs",
+      "summary": "Core Analysis & Design of Algorithms C implementations from coursework.",
+      "stack": ["C"],
+      "repo": "https://github.com/thanmaydr0/ada_4thsem"
+    },
+    {
+      "title": "MERN Lab & IAT-2 Exercises",
+      "summary": "Full-stack React and Express lab modules including REST endpoints, search/filter views, and student details apps.",
+      "stack": ["React", "Express", "JavaScript", "HTML/CSS"]
+    }
+  ],
+  "miniProjects": [
+    {
+      "slug": "atomquest",
+      "title": "AtomQuest",
+      "summary": "Enterprise Goal Performance & OKR Management Portal built for Hackathon 2026.",
+      "stack": ["React", "TypeScript", "Tailwind CSS", "Supabase"],
+      "repo": "https://github.com/thanmaydr0/AtomQuest"
+    },
+    {
+      "slug": "student-tracker",
+      "title": "EduPredict (Student Tracker)",
+      "summary": "Full-stack & mobile student analytics monorepo with FastAPI, PyTorch, OpenCV, and Supabase.",
+      "stack": ["React", "React Native / Expo", "FastAPI", "PyTorch", "OpenCV", "SQL"],
+      "repo": null
+    },
+    {
+      "slug": "forex-trading",
+      "title": "HFT Forex AI Agent",
+      "summary": "Experimental MT5 demo-account trading runner, backtester, and React/Expo monitoring dashboards.",
+      "stack": ["Python", "React", "TypeScript", "Expo", "SQL"],
+      "repo": "https://github.com/thanmaydr0/forex_real"
+    },
+    {
+      "slug": "realitycheck-membrain",
+      "title": "RealityCheck (MemBrain)",
+      "summary": "AI behavioral tracking and counterfactual simulation dashboard using MemBrain MCP.",
+      "stack": ["React", "Express", "TypeScript", "Python", "Supabase"],
+      "repo": "https://github.com/thanmaydr0/membrain"
+    },
+    {
+      "slug": "disasternet",
+      "title": "DisasterNet",
+      "summary": "Offline-first emergency communication PWA built during BMS Hackathon.",
+      "stack": ["React", "TypeScript", "Python", "Tailwind CSS"],
+      "repo": "https://github.com/thanmaydr0/bms_hackathon"
+    },
+    {
+      "slug": "algoforge",
+      "title": "AlgoForge (LeetCode 100)",
+      "summary": "Brutalist terminal competitive DSA prep platform with 100 curated problems and AI Socratic tutor.",
+      "stack": ["React", "TypeScript", "Tailwind CSS", "Supabase"],
+      "repo": "https://github.com/thanmaydr0/leetcode_100"
+    },
+    {
+      "title": "Student Performance Mini-Project",
+      "summary": "Express + TypeScript + SQL academic mini-project.",
+      "stack": ["Express", "TypeScript", "SQL", "HTML/CSS"],
+      "repo": "https://github.com/thanmaydr0/Student-Performance-Mini-Project"
+    },
+    {
+      "title": "Ideathon Idea Generator",
+      "summary": "React + TypeScript + Python ideation prototype.",
+      "stack": ["React", "TypeScript", "Python"],
+      "repo": "https://github.com/thanmaydr0/ideathon-idea-generator"
+    }
+  ],
+  "highlights": [
+    "Built hackathon prototypes across offline emergency networks, behavioral graphs, OKR platforms, and predictive analytics.",
+    "Implemented full-stack MERN and C algorithm coursework foundations."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "semester": 5,
+  "code": "SEM_05",
+  "title": "Fifth Semester (Current)",
+  "period": "Late 2026",
+  "status": "scanned",
+  "courses": [
+    "Computer Networks (NS2 Tcl simulations & Java socket/network labs in C:/5thsem/cn)",
+    "Cybersecurity & Privacy (NPTEL study companion)"
+  ],
+  "labs": [
+    {
+      "title": "Computer Networks Simulation & Socket Labs",
+      "summary": "NS2 Tcl network topology scripts, trace logs, NAM visualizations, and Java networking lab programs.",
+      "stack": ["Tcl", "NS2", "Java"],
+      "repo": "https://github.com/thanmaydr0/cn"
+    },
+    {
+      "title": "C++ / Python DSA Problem Sets",
+      "summary": "Algorithmic problem-solving practice repositories in C++ and Python.",
+      "stack": ["C++", "Python"],
+      "repo": "https://github.com/thanmaydr0/20_ques_28-11-26"
+    }
+  ],
+  "miniProjects": [
+    {
+      "slug": "soundask",
+      "title": "SoundAsk",
+      "summary": "Chrome extension capturing live tab/system audio for realtime STT + AI Q&A and TTS.",
+      "stack": ["JavaScript", "Chrome Extensions", "HTML/CSS"],
+      "repo": "https://github.com/thanmaydr0/sound_ask"
+    },
+    {
+      "slug": "japanese-flashcards",
+      "title": "Japy (Japanese Flashcards)",
+      "summary": "Expo React Native Japanese kana app with handwriting canvas, Supabase sync, and AI study coach.",
+      "stack": ["React Native / Expo", "TypeScript", "Supabase"],
+      "repo": "https://github.com/thanmaydr0/Japanese-Flashcards"
+    },
+    {
+      "slug": "couple-app",
+      "title": "Us (The Couple App)",
+      "summary": "Android-first Expo SDK 57 private space with realtime presence, auth, and custom noir UI.",
+      "stack": ["React Native / Expo", "TypeScript", "Supabase"],
+      "repo": "https://github.com/thanmaydr0/couple_app"
+    },
+    {
+      "slug": "workflow-os",
+      "title": "WorkFlowOS",
+      "summary": "AI desktop agent combining Electron/React UI and FastAPI/scikit-learn sequence observation.",
+      "stack": ["Electron", "React", "TypeScript", "FastAPI", "Python", "scikit-learn"],
+      "repo": null
+    },
+    {
+      "slug": "gradecraft",
+      "title": "GradeCraft",
+      "summary": "AI-assisted answer booklet OCR, question-mapping review, and parallel grading pipeline.",
+      "stack": ["Python", "FastAPI", "React", "Supabase", "Docker"],
+      "repo": "https://github.com/thanmaydr0/gradecraft"
+    },
+    {
+      "slug": "voice-rag",
+      "title": "Voice RAG Trilingual Assistant",
+      "summary": "Hindi, English, and Kannada voice-first grounded Q&A web app packaged in Docker.",
+      "stack": ["React", "TypeScript", "FastAPI", "Python", "Docker"],
+      "repo": "https://github.com/thanmaydr0/voice_rag"
+    },
+    {
+      "slug": "offline-upi",
+      "title": "OfflinePay",
+      "summary": "Offline hackathon payment monorepo with Expo Android client, Express ledger, Solidity & Kotlin.",
+      "stack": ["TypeScript", "Expo", "Express", "SQLite", "Solidity", "Kotlin"],
+      "repo": "https://github.com/thanmaydr0/offline_upi"
+    },
+    {
+      "slug": "realtime-chess",
+      "title": "Realtime Multiplayer Chess",
+      "summary": "Authoritative Socket.IO multiplayer chess with WebRTC P2P video and 60s rejoin.",
+      "stack": ["React", "TypeScript", "Express", "Socket.IO", "WebRTC"],
+      "repo": "https://github.com/thanmaydr0/realtime-chess"
+    }
+  ],
+  "highlights": [
+    "Expanded into mobile (Expo SDK 57/58), desktop agents (Electron + Python), real-time WebSockets/WebRTC, and Chrome Extension audio streaming.",
+    "Active member of C M R Institute of Technology Art Club while leveling up in cybersecurity."
+  ]
+}

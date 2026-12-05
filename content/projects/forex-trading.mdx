@@ -1,0 +1,51 @@
+---
+slug: "forex-trading"
+title: "HFT Forex AI Agent"
+codename: "SEC-14 // HFT_SIM"
+tier: "SECONDARY"
+semester: 4
+dates:
+  created: "2026-05-01"
+  updated: "2026-10-21"
+tagline: "MT5 demo-account trading runner, backtester, RL feedback loop, and React/Expo dashboards."
+summary: "Solo experimental suite built for fun combining Python backtesting (`forex_auto`), MT5 demo bridge, news sentiment, and multi-surface monitoring (`hft-dashboard` + `forex_real`)."
+domains: ["AI/ML", "Full-Stack", "App Development"]
+stack: ["Python", "React", "TypeScript", "Expo", "SQL", "Supabase"]
+tags: ["quant-simulation", "backtesting", "dashboard", "mt5-demo"]
+role: "Solo Creator"
+status: "prototype"
+featured: false
+repo: "https://github.com/thanmaydr0/forex_real"
+demo: null
+cover: "/media/projects/forex-trading/cover.webp"
+coverAvif: "/media/projects/forex-trading/cover.avif"
+coverSm: "/media/projects/forex-trading/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRqgAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCBoAAAA8AMAnQEqGAAOAD7tZqpNqaWkIjAIATAdiWIAnQBmEcGlRTZd7bgz2AD+/RBoSF31NfHnPSPJ32f5zZoJzUap7xThoxpNSl3fZ3x1RT6xxWFMWkQ1jNT+mdIV5qFSvL5v2hnSIjysAAA="
+gallery: []
+verifiedMetrics: []
+highlights: ["Unified suite merging `forex_trading` runner, `forex_auto` `scalp_atr_v1` backtester, and `forex_real` correlation previews.", "Enforces pre-launch MT5 Demo Account verification via `LAUNCH_CHECKLIST.md`.", "Includes React web dashboard (`hft-dashboard`) and Expo mobile companion (`hft-dashboard-app`)."]
+---
+
+## Briefing
+
+Built solo for fun to explore how event-driven news modules, reinforcement feedback loops, and real-time web/mobile telemetry fit together around a simulated MT5 demo feed.
+
+## Architecture
+
+Python runner (`main_hft_runner.py`, `mt5_bridge.py`, `news_trader.py`, `rl_feedback.py`, `backtest_hft.py`) backed by Supabase SQL schemas and observed from React + Expo dashboards.
+
+## Build Log
+
+Merged the 4th-sem HFT prototype, 5th-sem `scalp_atr_v1` no-order 14-day backtester, and `forex_real` mobile correlation views into one documented entry.
+
+## Challenges
+
+Synchronizing demo MT5 ticks cleanly across async Python workers, Supabase persistence, and mobile dashboards without blocking execution loops.
+
+## Outcome
+
+Ran strictly on demo accounts and offline historical JSONL/MT5 data; no real-money returns claimed.
+
+## Next Steps
+
+Keep offline backtester artifacts modular and add reproducible simulation logs.

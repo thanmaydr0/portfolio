@@ -1,0 +1,51 @@
+---
+slug: "japanese-flashcards"
+title: "Japy — Japanese Flashcards"
+codename: "MSN-02 // KANA_PATH"
+tier: "FLAGSHIP"
+semester: 5
+dates:
+  created: "2026-11-15"
+  updated: "2026-11-16"
+tagline: "Expo React Native app for mastering hiragana & katakana with stroke canvas and AI coaching."
+summary: "Solo mobile build guiding learners from basic kana rows to mixed-script fluency using smoothed freehand drawing, spaced review, Supabase sync, and Gemini nudges."
+domains: ["App Development", "AI/ML", "Cloud"]
+stack: ["React Native", "Expo", "TypeScript", "Supabase", "Gemini", "ElevenLabs", "FCM"]
+tags: ["mobile", "expo", "spaced-repetition", "canvas"]
+role: "Solo Creator"
+status: "prototype"
+featured: true
+repo: "https://github.com/thanmaydr0/Japanese-Flashcards"
+demo: null
+cover: "/media/projects/japanese-flashcards/cover.webp"
+coverAvif: "/media/projects/japanese-flashcards/cover.avif"
+coverSm: "/media/projects/japanese-flashcards/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCBSAAAAUAMAnQEqGAAOAD7tZKtOKaWkIjAIATAdiWcAAInaNbDPYAAA/vCI6QC9zbmjX+RCjIvgPeKpwCfb2nVGiCWWeMB0jpmqWYbU0Mhz2gPXUXIAAA=="
+gallery: []
+verifiedMetrics: []
+highlights: ["Smoothed freehand kana writing canvas with stroke guides for finger or stylus input.", "Supabase Auth (email + Google OAuth) with seamless guest-to-account progress upgrade.", "Server-side Supabase Edge Functions for Gemini practice-coach nudges, ElevenLabs audio, and FCM reminders."]
+---
+
+## Briefing
+
+Built solo to turn daily hiragana and katakana practice into an adaptive mobile loop instead of static flashcards. Japy schedules study plans around available time and adjusts completion estimates from real review accuracy.
+
+## Architecture
+
+Expo React Native TypeScript client backed by Supabase Postgres (`kana-path` in `ap-south-1`). Edge Functions (`practice-coach`, `japanese-audio`, and `daily-study-nudges`) keep Gemini, ElevenLabs, and Firebase messaging secrets strictly server-side.
+
+## Build Log
+
+Built the mobile UI, kana progression tracks, custom fox streak launcher icons, OAuth deep-link callback (`kanapath://google-auth`), and Supabase migrations.
+
+## Challenges
+
+Keeping realtime feedback, audio playback triggers, and cross-device progress sync snappy without blocking the writing canvas interaction.
+
+## Outcome
+
+Core learning tracks, canvas, and cloud functions implemented. TODO(user): Add public APK / Expo preview link and real learner metrics when released.
+
+## Next Steps
+
+Complete production EAS Android release build and publish public demo video.

@@ -1,0 +1,51 @@
+---
+slug: "offline-upi"
+title: "OfflinePay"
+codename: "SEC-09 // OFFLINE_LEDGER"
+tier: "SECONDARY"
+semester: 5
+dates:
+  created: "2026-10-18"
+  updated: "2026-10-20"
+tagline: "Offline-capable payment hackathon monorepo with Expo Android app, SQLite ledger, Solidity & Kotlin."
+summary: "Solo TypeScript + Express + Expo hackathon architecture modeling offline-resilient integer paise/USDC settlement with automated root-level typecheck and tests."
+domains: ["App Development", "Full-Stack", "Systems"]
+stack: ["TypeScript", "React Native / Expo", "Express", "SQLite", "Solidity", "Kotlin"]
+tags: ["hackathon", "fintech-prototype", "offline-first", "monorepo"]
+role: "Solo Creator"
+status: "prototype"
+featured: false
+repo: "https://github.com/thanmaydr0/offline_upi"
+demo: null
+cover: "/media/projects/offline-upi/cover.webp"
+coverAvif: "/media/projects/offline-upi/cover.avif"
+coverSm: "/media/projects/offline-upi/cover-sm.webp"
+blurDataUrl: "data:image/webp;base64,UklGRnwAAABXRUJQVlA4WAoAAAAQAAAAFwAADQAAQUxQSBoAAAABF3D6/4iIgkzAQjTR1t0+BSL6PwFZpMJVBVZQOCA8AAAAEAMAnQEqGAAOAD7tYqlNqaWkIjAIATAdiWkAAInaTJAAAP7wojCJidCEzc10+ig69pnSXklHZeQPAAAA"
+gallery: []
+verifiedMetrics: []
+highlights: ["Stores ledger values strictly in integer paise and USDC base units to avoid floating-point drift.", "Automatic SQLite migrations on Express server startup.", "Includes Expo Android dev-client mobile app alongside Kotlin and Solidity modules."]
+---
+
+## Briefing
+
+Built solo for a hackathon scenario exploring how peer-to-peer payment workflows can queue and reconcile deterministically when connectivity drops.
+
+## Architecture
+
+Monorepo linking `mobile/` (Expo Android dev-client + Kotlin native hooks), an Express + TypeScript backend with SQLite auto-migrations, and smart-contract prototypes.
+
+## Build Log
+
+Wrote formal specification docs (`SPEC.md`, `RULES.md`), backend ledger migrations, and test/typecheck scripts.
+
+## Challenges
+
+Maintaining strict integer unit consistency and replay-safe ledger state across offline/online boundaries.
+
+## Outcome
+
+Hackathon monorepo and automated checks completed. TODO(user): Add hackathon name/outcome or demo clip if available.
+
+## Next Steps
+
+Record end-to-end offline-to-sync demo flow.

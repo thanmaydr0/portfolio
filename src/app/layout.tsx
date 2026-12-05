@@ -1,13 +1,24 @@
 import type { Metadata } from 'next';
 import { Chakra_Petch, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { loadProfile } from '@/content/loaders';
+import { loadProfile, loadProjects } from '@/content/loaders';
 import { ThemeSync } from '@/features/theme/ThemeProvider';
+import { PerformanceManager } from '@/features/perf/PerformanceManager';
+import { SmoothScrollProvider } from '@/features/motion/SmoothScrollProvider';
+import { BootSequence } from '@/features/boot/BootSequence';
 import { Header } from '@/components/hud/Header';
 import { Footer } from '@/components/hud/Footer';
+import { RouteTransition } from '@/components/hud/RouteTransition';
 import { ScrollProgress } from '@/components/hud/ScrollProgress';
+import { ViewportHud } from '@/components/hud/ViewportHud';
 import { ViewportHudFrame } from '@/components/hud/ViewportHudFrame';
-import { NoiseOverlay, ScanlinesOverlay, Vignette } from '@/components/fx';
+import {
+  ClickPulse,
+  CustomCursor,
+  NoiseOverlay,
+  ScanlinesOverlay,
+  Vignette,
+} from '@/components/fx';
 import '@/styles/globals.css';
 
 const chakraPetch = Chakra_Petch({
@@ -25,6 +36,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const profile = loadProfile();
+const projects = loadProjects();
 
 export const metadata: Metadata = {
   title: `${profile.identity.displayName} // ${profile.identity.alias}`,
@@ -42,18 +54,27 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
+
         <ThemeSync />
+        <PerformanceManager />
+        <BootSequence profile={profile} projectCount={projects.length} />
+        <RouteTransition />
+        <CustomCursor />
+        <ClickPulse />
         <ScrollProgress />
         <ViewportHudFrame />
         <ScanlinesOverlay />
         <NoiseOverlay />
         <Vignette />
 
-        <Header profile={profile} />
-        <main id="main-content" className="relative z-10 flex-1">
-          {children}
-        </main>
-        <Footer profile={profile} />
+        <SmoothScrollProvider sections={profile.sections}>
+          <Header profile={profile} />
+          <main id="main-content" className="relative z-10 flex-1">
+            {children}
+          </main>
+          <Footer profile={profile} />
+          <ViewportHud profile={profile} />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

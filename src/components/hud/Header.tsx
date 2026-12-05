@@ -46,7 +46,7 @@ export function Header({ profile }: { profile: Profile }) {
               <Link
                 key={sec.id}
                 href={sec.href}
-                className="font-mono text-xs tracking-wider whitespace-nowrap text-[var(--text-muted)] uppercase transition-colors hover:text-[var(--accent-primary)]"
+                className="link-scan font-mono text-xs tracking-wider whitespace-nowrap text-[var(--text-muted)] uppercase transition-colors hover:text-[var(--accent-primary)]"
               >
                 <span className="mr-1 text-[var(--accent-primary)]">{sec.index}</span>
                 {sec.subtitle}

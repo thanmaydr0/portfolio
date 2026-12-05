@@ -3,7 +3,7 @@
 - [x] **Phase 0:** Master brief
 - [x] **Phase 1:** Survey
 - [x] **Phase 2:** Scaffold + design system
-- [ ] **Phase 3:** Motion engine + global experience
+- [x] **Phase 3:** Motion engine + global experience
 - [ ] **Phase 4:** Hero + 3D
 - [ ] **Phase 5:** Project discovery + ingestion
 - [ ] **Phase 6:** Projects showcase

@@ -85,7 +85,6 @@
     background-color: var(--bg-void);
     color: var(--text-primary);
     color-scheme: dark;
-    scroll-behavior: smooth;
   }
 
   body {
@@ -179,11 +178,66 @@
   animation: hud-glitch-shift 0.8s steps(2, end) infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+.link-scan {
+  position: relative;
+  display: inline-block;
+}
+
+.link-scan::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-scan:hover::after,
+.link-scan:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@keyframes click-pulse-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.85;
   }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.click-pulse-ring {
+  animation: click-pulse-expand 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
   .glitch-hover:hover .glitch-layer {
     animation: none;
   }
+  .link-scan::after {
+    transition: none;
+  }
+  .click-pulse-ring {
+    animation: none;
+  }
+}
+
+[data-custom-cursor='active'] body,
+[data-custom-cursor='active'] a,
+[data-custom-cursor='active'] button,
+[data-custom-cursor='active'] [role='button'] {
+  cursor: none;
+}
+
+[data-custom-cursor='active'] input,
+[data-custom-cursor='active'] textarea,
+[data-custom-cursor='active'] select,
+[data-custom-cursor='active'] [contenteditable='true'] {
+  cursor: text;
 }

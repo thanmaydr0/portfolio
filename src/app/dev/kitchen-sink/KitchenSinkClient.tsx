@@ -24,6 +24,13 @@ import {
   ScrambleText,
   Typewriter,
 } from '@/components/fx';
+import {
+  ParallaxLayer,
+  PinnedScene,
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion';
 import { THEMES } from '@/features/theme/themes';
 import { useThemeStore } from '@/features/theme/ThemeProvider';
 import { useFxTier } from '@/features/perf/useFxTier';
@@ -175,6 +182,51 @@ export function KitchenSinkClient() {
               RainCanvas + GridFloor
             </span>
           </div>
+        </div>
+      </HudPanel>
+
+      {/* Scroll Choreography & Cursor Modes */}
+      <HudPanel title="MOTION // SCROLL_&_CURSOR" telemetry="GSAP + LENIS">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div
+            data-cursor="drag"
+            className="chamfer-sm border border-dashed border-[var(--border-accent)] bg-[var(--bg-elevated)]/60 p-4 font-mono text-xs text-[var(--text-muted)]"
+          >
+            [data-cursor=&quot;drag&quot;] Drag surface reticle test
+          </div>
+          <input
+            type="text"
+            aria-label="Cursor preservation input"
+            placeholder="Native text cursor preserved here"
+            className="border border-[var(--border-subtle)] bg-[var(--bg-void)] px-3 py-2 font-mono text-xs text-[var(--text-primary)]"
+          />
+        </div>
+        <Divider label="CHOREOGRAPHY" />
+        <Reveal>
+          <StaggerGroup className="grid gap-3 sm:grid-cols-3">
+            <StaggerItem>
+              <DataReadout label="Reveal" value="GPU transform" accent />
+            </StaggerItem>
+            <StaggerItem>
+              <DataReadout label="Stagger" value="65ms step" />
+            </StaggerItem>
+            <StaggerItem>
+              <ParallaxLayer offsetY={12}>
+                <DataReadout label="Parallax" value="ScrollTrigger" />
+              </ParallaxLayer>
+            </StaggerItem>
+          </StaggerGroup>
+        </Reveal>
+        <div className="mt-6">
+          <PinnedScene scrollSpan="+=60%">
+            {(progress) => (
+              <GaugeBar
+                label="PinnedScene Progress"
+                value={Math.round(progress * 100)}
+                statusText={`${Math.round(progress * 100)}%`}
+              />
+            )}
+          </PinnedScene>
         </div>
       </HudPanel>
 

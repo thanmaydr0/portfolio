@@ -1,4 +1,6 @@
 export * from './ChromaticImage';
+export * from './ClickPulse';
+export * from './CustomCursor';
 export * from './GlitchText';
 export * from './GridFloor';
 export * from './NoiseOverlay';

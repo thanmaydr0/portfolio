@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { cn } from '@/lib/cn';
 import { HudPanel } from './HudPanel';
 
 export interface ModalProps {
@@ -9,10 +10,18 @@ export interface ModalProps {
   onClose: () => void;
   title: string;
   telemetry?: string;
+  maxWidthClass?: string;
   children: ReactNode;
 }
 
-export function Modal({ open, onClose, title, telemetry, children }: ModalProps) {
+export function Modal({
+  open,
+  onClose,
+  title,
+  telemetry,
+  maxWidthClass = 'max-w-lg',
+  children,
+}: ModalProps) {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -32,16 +41,22 @@ export function Modal({ open, onClose, title, telemetry, children }: ModalProps)
       aria-label={title}
       onClick={onClose}
     >
-      <div className="w-full max-w-lg" onClick={(e) => e.stopPropagation()}>
-        <HudPanel title={title} telemetry={telemetry} glow>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close dialog"
-            className="absolute top-3.5 right-4 cursor-pointer p-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
-          >
-            <X className="h-4 w-4" />
-          </button>
+      <div className={cn('w-full', maxWidthClass)} onClick={(e) => e.stopPropagation()}>
+        <HudPanel
+          title={title}
+          telemetry={telemetry}
+          glow
+          headerAction={
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close dialog"
+              className="cursor-pointer p-1 text-[var(--text-muted)] transition-colors hover:text-[var(--accent-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          }
+        >
           {children}
         </HudPanel>
       </div>

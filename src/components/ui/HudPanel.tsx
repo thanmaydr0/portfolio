@@ -6,6 +6,7 @@ export interface HudPanelProps {
   className?: string;
   telemetry?: string;
   title?: string;
+  headerAction?: ReactNode;
   chamfer?: 'sm' | 'md' | 'lg';
   glow?: boolean;
 }
@@ -15,6 +16,7 @@ export function HudPanel({
   className,
   telemetry,
   title,
+  headerAction,
   chamfer = 'md',
   glow = false,
 }: HudPanelProps) {
@@ -48,10 +50,17 @@ export function HudPanel({
         className="pointer-events-none absolute right-0 bottom-0 h-3 w-3 border-r-2 border-b-2 border-[var(--accent-primary)]"
       />
 
-      {(title || telemetry) && (
+      {(title || telemetry || headerAction) && (
         <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5 font-mono text-xs tracking-wider uppercase">
-          <span className="text-[var(--accent-primary)]">{title ?? 'SYS//PANEL'}</span>
-          {telemetry && <span className="text-[var(--text-muted)]">{telemetry}</span>}
+          <span className="min-w-0 truncate text-[var(--accent-primary)]">
+            {title ?? 'SYS//PANEL'}
+          </span>
+          {(telemetry || headerAction) && (
+            <div className="flex shrink-0 items-center gap-3">
+              {telemetry && <span className="text-[var(--text-muted)]">{telemetry}</span>}
+              {headerAction}
+            </div>
+          )}
         </div>
       )}
 

@@ -39,6 +39,7 @@ const profile = loadProfile();
 const projects = loadProjects();
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: `${profile.identity.displayName} // ${profile.identity.alias}`,
   description: profile.identity.oneLineBio,
 };

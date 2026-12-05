@@ -1,17 +1,17 @@
-import Link from 'next/link';
-import { loadProfile, loadProjects } from '@/content/loaders';
-import { GaugeBar, HudPanel, NeonButton, SectionHeader } from '@/components/ui';
+import { loadProfile, loadProjectListItems } from '@/content/loaders';
+import { GaugeBar, HudPanel, SectionHeader } from '@/components/ui';
 import { GridFloor, ScrambleText } from '@/components/fx';
 import { Reveal, StaggerGroup, StaggerItem } from '@/components/motion';
 import { HeroSection } from '@/components/sections/HeroSection';
+import { MissionDatabaseSection } from '@/components/sections/MissionDatabaseSection';
 
 export default function HomePage() {
   const profile = loadProfile();
-  const projects = loadProjects();
+  const projectItems = loadProjectListItems();
 
   return (
     <div>
-      <HeroSection profile={profile} projectCount={projects.length} />
+      <HeroSection profile={profile} projectCount={projectItems.length} />
 
       <div className="mx-auto max-w-7xl space-y-24 px-4 py-16 sm:px-6 sm:py-24">
         <section id="about" className="scroll-mt-24">
@@ -42,7 +42,7 @@ export default function HomePage() {
               index="02"
               codename="SKILL_MATRIX"
               subtitle="Skills"
-              description="Self-assessed capability baseline prior to Phase 5 project ingestion."
+              description="Verified self-assessed baseline ahead of Phase 7 interactive matrix."
             />
             <HudPanel
               title="CAPABILITY // BASELINE"
@@ -74,30 +74,7 @@ export default function HomePage() {
           </Reveal>
         </section>
 
-        <section id="projects" className="scroll-mt-24">
-          <Reveal>
-            <SectionHeader
-              index="03"
-              codename="MISSION_DATABASE"
-              subtitle="Projects"
-              description="Project ingestion and interactive showcase arrive in Phases 5–6."
-            />
-            <HudPanel title="DB // STATUS" telemetry="PHASE_5_PENDING">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <p className="font-mono text-sm text-[var(--text-muted)]">
-                  Indexed projects:{' '}
-                  <span className="text-[var(--accent-primary)]">{projects.length}</span> (GitHub: @
-                  {profile.contact.links[0]?.username})
-                </p>
-                <Link href="/projects">
-                  <NeonButton size="sm" variant="ghost">
-                    View Route Stub
-                  </NeonButton>
-                </Link>
-              </div>
-            </HudPanel>
-          </Reveal>
-        </section>
+        <MissionDatabaseSection items={projectItems} />
 
         <GridFloor className="mt-8" />
       </div>

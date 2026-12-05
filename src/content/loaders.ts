@@ -127,3 +127,82 @@ export function loadProjects(contentDir = CONTENT_ROOT): LoadedProject[] {
     return b.frontmatter.dates.updated.localeCompare(a.frontmatter.dates.updated);
   });
 }
+
+export interface GithubStatRecord {
+  fullName: string;
+  stars: number;
+  forks: number;
+  pushedAt: string;
+  primaryLanguage: string | null;
+}
+
+export function loadGithubStats(contentDir = CONTENT_ROOT): Record<string, GithubStatRecord> {
+  const filePath = path.join(contentDir, 'github-stats.json');
+  if (!fs.existsSync(filePath)) return {};
+  try {
+    return readJsonFile(filePath) as Record<string, GithubStatRecord>;
+  } catch {
+    return {};
+  }
+}
+
+export function loadProjectListItems(contentDir = CONTENT_ROOT): Array<{
+  frontmatter: ProjectFrontmatter;
+  stats: GithubStatRecord | null;
+}> {
+  const projects = loadProjects(contentDir);
+  const statsMap = loadGithubStats(contentDir);
+  return projects.map((p) => ({
+    frontmatter: p.frontmatter,
+    stats: p.frontmatter.repo ? (statsMap[p.frontmatter.repo] ?? null) : null,
+  }));
+}
+
+export function loadProjectBySlug(
+  slug: string,
+  contentDir = CONTENT_ROOT,
+): (LoadedProject & { stats: GithubStatRecord | null }) | null {
+  const projects = loadProjects(contentDir);
+  const found = projects.find((p) => p.frontmatter.slug === slug);
+  if (!found) return null;
+  const statsMap = loadGithubStats(contentDir);
+  return {
+    ...found,
+    stats: found.frontmatter.repo ? (statsMap[found.frontmatter.repo] ?? null) : null,
+  };
+}
+
+export function loadAdjacentProjects(
+  slug: string,
+  contentDir = CONTENT_ROOT,
+): { prev: ProjectFrontmatter | null; next: ProjectFrontmatter | null } {
+  const projects = loadProjects(contentDir);
+  const idx = projects.findIndex((p) => p.frontmatter.slug === slug);
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? (projects[idx - 1]?.frontmatter ?? null) : null,
+    next: idx < projects.length - 1 ? (projects[idx + 1]?.frontmatter ?? null) : null,
+  };
+}
+
+export function loadRelatedProjects(
+  current: ProjectFrontmatter,
+  limit = 3,
+  contentDir = CONTENT_ROOT,
+): ProjectFrontmatter[] {
+  const others = loadProjects(contentDir)
+    .map((p) => p.frontmatter)
+    .filter((p) => p.slug !== current.slug);
+
+  const scored = others.map((candidate) => {
+    const sharedDomains = candidate.domains.filter((d) => current.domains.includes(d)).length;
+    const sharedStack = candidate.stack.filter((s) => current.stack.includes(s)).length;
+    const sameTier = candidate.tier === current.tier ? 1 : 0;
+    return { candidate, score: sharedDomains * 3 + sharedStack * 2 + sameTier };
+  });
+
+  return scored
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((s) => s.candidate);
+}

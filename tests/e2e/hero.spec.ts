@@ -26,14 +26,16 @@ test.describe('Phase 4 Megacity Hero & Fallbacks', () => {
     // Give lazy-loaded 3D canvas a moment to mount or fallback cleanly
     await page.waitForTimeout(700);
 
-    // Cycle FX tier from ULTRA -> HIGH -> LOW -> OFF -> ULTRA via header toggle
+    // Cycle FX tier cleanly to LOW and OFF regardless of adaptive downgrade timing
     const fxBtn = page.getByRole('button', { name: /Cycle FX tier/i });
-    await fxBtn.click(); // HIGH
-    await fxBtn.click(); // LOW
+    for (let i = 0; i < 4; i++) {
+      if ((await fxBtn.textContent())?.includes('FX:LOW')) break;
+      await fxBtn.click();
+    }
     await expect(fxBtn).toContainText('FX:LOW');
     // LOW tier renders 2D parallax silhouette + lightweight rain <canvas>
     await expect(page.locator('#hero canvas')).toHaveCount(1);
-    await fxBtn.click(); // OFF
+    await fxBtn.click(); // LOW -> OFF
     await expect(fxBtn).toContainText('FX:OFF');
     await expect(page.locator('#hero canvas')).toHaveCount(0);
 

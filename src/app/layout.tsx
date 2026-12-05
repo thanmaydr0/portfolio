@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Chakra_Petch, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import {
@@ -8,6 +8,9 @@ import {
   loadProjects,
   loadSemesters,
 } from '@/content/loaders';
+import { resolveSiteUrl } from '@/lib/siteConfig';
+import { buildPersonJsonLd } from '@/lib/structuredData';
+import { AnalyticsBridge } from '@/features/analytics/AnalyticsBridge';
 import { computeSiteStats } from '@/features/stats/computeSiteStats';
 import { buildSkillGraph } from '@/features/skills/buildSkillGraph';
 import { ThemeSync } from '@/features/theme/ThemeProvider';
@@ -78,11 +81,48 @@ const terminalData: TerminalContextData = {
   languagesList: siteStats.languagesList,
 };
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  title: `${profile.identity.displayName} // ${profile.identity.alias}`,
-  description: profile.identity.oneLineBio,
+export const viewport: Viewport = {
+  themeColor: '#ff2a4b',
+  colorScheme: 'dark',
 };
+
+const siteTitle = `${profile.identity.displayName} // ${profile.identity.alias}`;
+
+export const metadata: Metadata = {
+  metadataBase: resolveSiteUrl(profile),
+  title: {
+    default: siteTitle,
+    template: `%s | ${profile.identity.alias}`,
+  },
+  description: profile.identity.oneLineBio,
+  keywords: [
+    profile.identity.displayName,
+    profile.identity.alias,
+    ...profile.purpose.targetRoles,
+    ...profile.skills.languages,
+  ],
+  authors: [{ name: profile.identity.displayName }],
+  creator: profile.identity.displayName,
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: siteTitle,
+    title: siteTitle,
+    description: profile.identity.bio,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: profile.identity.oneLineBio,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const personJsonLd = buildPersonJsonLd(profile);
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -92,6 +132,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${chakraPetch.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-dvh flex-col antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <AnalyticsBridge />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

@@ -1,8 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { loadProjectListItems } from '@/content/loaders';
 import { SectionHeader } from '@/components/ui';
 import { MissionDatabase } from '@/features/projects/MissionDatabase';
+
+export const metadata: Metadata = {
+  title: 'Mission Database // Projects',
+  description:
+    'Searchable index of 24 flagship, secondary, and archive engineering projects with technical dossiers.',
+};
 
 export default function ProjectsPage() {
   const items = loadProjectListItems();

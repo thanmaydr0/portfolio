@@ -15,6 +15,7 @@ import { SkillsSection } from '@/features/skills/SkillsSection';
 import { buildSkillGraph } from '@/features/skills/buildSkillGraph';
 import { TimelineSection } from '@/features/timeline/TimelineSection';
 import { TrophyRoomSection } from '@/features/achievements/TrophyRoomSection';
+import { ContactSection } from '@/features/contact/ContactSection';
 
 export default function HomePage() {
   const profile = loadProfile();
@@ -53,6 +54,8 @@ export default function HomePage() {
         <TimelineSection profile={profile} semesters={semesters} />
 
         <TrophyRoomSection achievements={achievements} />
+
+        <ContactSection profile={profile} />
 
         <GridFloor className="mt-8" />
       </div>

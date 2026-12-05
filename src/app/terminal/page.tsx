@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   loadAchievements,
@@ -10,6 +11,12 @@ import { NeonButton, SectionHeader } from '@/components/ui';
 import { computeSiteStats } from '@/features/stats/computeSiteStats';
 import { TerminalShell } from '@/features/terminal/TerminalShell';
 import type { TerminalContextData } from '@/features/terminal/virtualFs';
+
+export const metadata: Metadata = {
+  title: 'Root Shell // Terminal',
+  description:
+    'Interactive command-line shell to browse projects, semester logs, skills, themes, and easter eggs.',
+};
 
 export default function TerminalPage() {
   const profile = loadProfile();

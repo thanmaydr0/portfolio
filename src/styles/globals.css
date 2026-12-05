@@ -241,3 +241,23 @@
 [data-custom-cursor='active'] [contenteditable='true'] {
   cursor: text;
 }
+
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+  }
+
+  .skip-link,
+  .no-print,
+  body > [aria-hidden='true'] {
+    display: none !important;
+  }
+}

@@ -102,7 +102,7 @@
     { "id": "projects", "index": "03", "codename": "MISSION DATABASE", "subtitle": "Projects", "href": "/#projects" },
     { "id": "timeline", "index": "04", "codename": "SYSTEM LOG", "subtitle": "Journey", "href": "/#timeline" },
     { "id": "achievements", "index": "05", "codename": "TROPHY ROOM", "subtitle": "Achievements", "href": "/#achievements" },
-    { "id": "contact", "index": "06", "codename": "UPLINK", "subtitle": "Contact", "href": "/#contact" },
+    { "id": "contact", "index": "06", "codename": "ESTABLISH UPLINK", "subtitle": "Contact", "href": "/#contact" },
     { "id": "resume", "index": "07", "codename": "DOSSIER", "subtitle": "Resume", "href": "/resume" },
     { "id": "terminal", "index": ">_", "codename": "ROOT_SHELL", "subtitle": "Terminal", "href": "/terminal" }
   ]

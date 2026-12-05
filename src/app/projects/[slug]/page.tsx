@@ -21,6 +21,7 @@ import {
 } from '@/components/mdx';
 import { DossierHeader } from '@/features/projects/DossierHeader';
 import { DossierHudSidebar } from '@/features/projects/DossierHudSidebar';
+import { buildProjectCreativeWorkJsonLd } from '@/lib/structuredData';
 
 export function generateStaticParams() {
   return loadProjects().map((p) => ({ slug: p.frontmatter.slug }));
@@ -61,8 +62,10 @@ export default async function ProjectDossierPage({
   }
 
   const { frontmatter: project, body, stats } = loaded;
+  const profile = loadProfile();
   const { prev, next } = loadAdjacentProjects(slug);
   const related = loadRelatedProjects(project, 3);
+  const jsonLd = buildProjectCreativeWorkJsonLd(project, profile);
 
   const headings = REQUIRED_PROJECT_SECTIONS.map((label) => ({
     id: slugifyHeading(label),
@@ -71,6 +74,10 @@ export default async function ProjectDossierPage({
 
   return (
     <article className="pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <DossierHeader project={project} stats={stats} />
 
       <div className="mx-auto mt-10 grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[290px_minmax(0,1fr)]">

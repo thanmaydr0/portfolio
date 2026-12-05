@@ -1,0 +1,28 @@
+{
+  "status": "pending_upload",
+  "items": [
+    {
+      "id": "cmrit-art-club",
+      "title": "Art Club — Active Member",
+      "issuer": "C M R Institute of Technology",
+      "kind": "club",
+      "summary": "Active member of the college Art Club, blending visual sketching and graphic composition alongside B.E. CSE (AIML) coursework."
+    },
+    {
+      "id": "bms-hackathon-disasternet",
+      "title": "BMS Hackathon — DisasterNet Prototype",
+      "issuer": "BMS Hackathon",
+      "date": "2026",
+      "kind": "hackathon",
+      "summary": "Built DisasterNet, an offline-first emergency communication PWA prototype under hackathon time constraints."
+    },
+    {
+      "id": "hackathon-2026-atomquest",
+      "title": "Hackathon 2026 — AtomQuest Prototype",
+      "issuer": "Hackathon 2026",
+      "date": "2026",
+      "kind": "hackathon",
+      "summary": "Engineered AtomQuest, an enterprise OKR and goal performance tracking platform built during Hackathon 2026."
+    }
+  ]
+}

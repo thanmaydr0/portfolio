@@ -51,8 +51,8 @@ export function HudPanel({
       />
 
       {(title || telemetry || headerAction) && (
-        <div className="mb-4 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-2.5 font-mono text-xs tracking-wider uppercase">
-          <span className="min-w-0 truncate text-[var(--accent-primary)]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5 font-mono text-xs tracking-wider uppercase">
+          <span className="min-w-0 leading-snug text-[var(--accent-primary)]">
             {title ?? 'SYS//PANEL'}
           </span>
           {(telemetry || headerAction) && (

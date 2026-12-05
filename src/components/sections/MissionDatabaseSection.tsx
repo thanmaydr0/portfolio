@@ -27,7 +27,7 @@ export function MissionDatabaseSection({ items }: MissionDatabaseSectionProps) {
         </Link>
       </div>
 
-      <MissionDatabase items={items} enablePinnedHorizontal />
+      <MissionDatabase items={items} enablePinnedHorizontal syncWithStore />
     </section>
   );
 }

@@ -13,17 +13,28 @@ import {
 import { ProjectFilterBar } from './ProjectFilterBar';
 import { FlagshipTrack } from './FlagshipTrack';
 import { ArchiveTerminalTable } from './ArchiveTerminalTable';
+import { useProjectFilterStore } from './projectFilterStore';
 
 interface MissionDatabaseProps {
   items: ProjectListItem[];
   enablePinnedHorizontal?: boolean;
+  syncWithStore?: boolean;
 }
 
 export function MissionDatabase({
   items,
   enablePinnedHorizontal = false,
+  syncWithStore = false,
 }: MissionDatabaseProps) {
-  const [filters, setFilters] = useState<ProjectFilterState>(DEFAULT_PROJECT_FILTERS);
+  const [localFilters, setLocalFilters] = useState<ProjectFilterState>(DEFAULT_PROJECT_FILTERS);
+  const storeFilters = useProjectFilterStore((s) => s.filters);
+  const storeSetFilters = useProjectFilterStore((s) => s.setFilters);
+  const skillSourceLabel = useProjectFilterStore((s) => s.skillSourceLabel);
+  const resetStoreFilters = useProjectFilterStore((s) => s.resetFilters);
+
+  const filters = syncWithStore ? storeFilters : localFilters;
+  const setFilters = syncWithStore ? storeSetFilters : setLocalFilters;
+
   const facets = useMemo(() => extractFilterFacets(items), [items]);
   const filtered = useMemo(() => filterAndSortProjects(items, filters), [items, filters]);
   const isFiltered = hasActiveProjectFilters(filters);
@@ -46,6 +57,22 @@ export function MissionDatabase({
         totalCount={items.length}
         matchedCount={filtered.length}
       />
+
+      {syncWithStore && skillSourceLabel && isFiltered && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border-accent)] bg-[var(--accent-primary)]/10 px-4 py-2 font-mono text-xs">
+          <span className="text-[var(--accent-primary)]">
+            NEURAL_MAP // FILTER_ACTIVE: <strong>{skillSourceLabel}</strong> ({filtered.length}{' '}
+            matched)
+          </span>
+          <button
+            type="button"
+            onClick={resetStoreFilters}
+            className="cursor-pointer underline decoration-[var(--accent-primary)] underline-offset-4 hover:text-[var(--accent-primary)]"
+          >
+            Clear Neural Filter
+          </button>
+        </div>
+      )}
 
       {filtered.length === 0 ? (
         <HudPanel title="DB // ZERO_MATCHES" telemetry="TRY_BROADENING_QUERY">
